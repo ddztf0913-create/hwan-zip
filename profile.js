@@ -19,6 +19,39 @@ document.addEventListener('visibilitychange',paintProfile)
 // 那年今日
 ;(() => {
  const events = [
+ ["2022-01-01","新年第一天 · TREASURE 公开回归海报","https://www.newsis.com/view/NISX20220101_0001709684"],
+ ["2024-01-02","巡演公告 · REBOOT 埼玉首场开放官方转票","https://ygex.jp/treasure/news/detail.php?id=1113286"],
+ ["2023-01-03","HELLO 日本巡演 · 埼玉首日","https://ygex.jp/treasure/live/tour.php?id=1002122"],
+ ["2021-01-04","首张正规专辑 · 12 首歌的曲目单公开","https://www.soompi.com/article/1445701wpp/treasure-announces-comeback-date-drops-teaser-for-1st-full-length-album"],
+ ["2021-01-05","庭焕的 MY TREASURE 歌词海报","https://www.soompi.com/article/1445701wpp/treasure-announces-comeback-date-drops-teaser-for-1st-full-length-album"],
+ ["2024-01-06","REBOOT 日本巡演 · 福冈巨蛋开场","https://ygex.jp/en/treasure/live/tour.php?id=1002370"],
+ ["2023-01-07","第 37 届金唱片 · BOY、JIKJIN 串烧","https://www.youtube.com/watch?v=ygVk-aP9Ehw"],
+ ["2024-01-08","YG 报道 · 回看福冈巨蛋的演出","https://ygfamily.com/en/news/report/5705"],
+ ["2021-01-09","MY TREASURE · MV 预告","https://www.youtube.com/watch?v=nPAfTb_ipzU"],
+ ["2026-01-10","PULSE ON 日本巡演 · 横滨 K Arena","https://ygex.jp/en/treasure/live/tour.php?id=1002804"],
+ ["2021-01-10","首张正规专辑 · 倒计时一天海报","https://www.soompi.com/article/1445701wpp/treasure-announces-comeback-date-drops-teaser-for-1st-full-length-album"],
+ ["2021-01-11","MY TREASURE · 官方 MV","https://www.youtube.com/watch?v=p9LLoijPQfg"],
+ ["2021-01-12","MY TREASURE · MV 幕后","https://www.youtube.com/watch?v=mmK322cds6A"],
+ ["2021-01-13","T.M.I 17 · 跟着成员看 MV 片场","https://www.youtube.com/watch?v=rWJUQ_4MGOU"],
+ ["2021-01-14","MY TREASURE · M COUNTDOWN 回归舞台","https://www.youtube.com/watch?v=NA0TcNgFFHg"],
+ ["2021-01-15","TREASURE MAP 第二季预告","https://www.youtube.com/watch?v=XA6C6igdOtI"],
+ ["2020-01-16","TREASURE MAP 01 · 288 人份吃播（YouTube 日期）","https://www.youtube.com/watch?v=VSLZc7FAL-s"],
+ ["2021-01-17","MY TREASURE · 人气歌谣舞台","https://www.youtube.com/watch?v=ALTD9IMdsGY"],
+ ["2019-01-18","《YG 宝石盒》决赛 · 庭焕入选出道组","https://www.soompi.com/article/1298113wpp/yg-announces-final-member-upcoming-group-yg-"],
+ ["2021-01-19","MY TREASURE · 练习室版","https://www.youtube.com/watch?v=x0tW4mqmLyU"],
+ ["2022-01-20","庭焕的 THE SECOND STEP 概念照","https://www.soompi.com/article/1507792wpp/watch-treasure-unveils-long-awaited-comeback-date-for-1st-mini-album-the-second-step-chapter-one"],
+ ["2021-01-21","MY TREASURE · M COUNTDOWN","https://www.youtube.com/watch?v=sbRgAfOow5I"],
+ ["2021-01-22","TREASURE MAP 30 · 参观 YG 新大楼","https://www.youtube.com/watch?v=VLHgd4XAfSY"],
+ ["2022-01-23","庭焕个人概念短片 · THE SECOND STEP","https://www.youtube.com/watch?v=IUGTOxdYuEw"],
+ ["2021-01-24","MY TREASURE · 人气歌谣现场","https://www.youtube.com/watch?v=cXdhTSy_NS0"],
+ ["2019-01-25","《YG 宝石盒》· 庭焕的感谢视频","https://www.youtube.com/watch?v=iJx4hTbRB4M"],
+ ["2022-01-26","JIKJIN · 团体视觉短片","https://www.youtube.com/watch?v=Vdo0hSKkcOc"],
+ ["2022-01-27","庭焕的 JIKJIN 歌词海报","https://www.soompi.com/article/1507792wpp/watch-treasure-unveils-long-awaited-comeback-date-for-1st-mini-album-the-second-step-chapter-one"],
+ ["2023-01-28","HELLO · 大阪京瓷巨蛋首场","https://ygex.jp/treasure/live/tour.php?id=1002234"],
+ ["2023-01-29","HELLO · 大阪京瓷巨蛋收官场","https://ygex.jp/treasure/live/tour.php?id=1002234"],
+ ["2021-01-29","TREASURE MAP 31 · 追击战","https://www.youtube.com/watch?v=A5VFnqPE_9s"],
+ ["2022-01-30","JIKJIN · 庭焕个人视觉短片合集页","https://www.soompi.com/article/1507792wpp/watch-treasure-unveils-long-awaited-comeback-date-for-1st-mini-album-the-second-step-chapter-one"],
+ ["2021-01-31","庭焕个人直拍 · MY TREASURE 人气歌谣","https://www.youtube.com/watch?v=Pusk1q7dWJI"],
  ["2023-12-01","TREASURE MAP 73 · 穿搭检查","https://www.youtube.com/watch?v=4nPMgGoT_BM"],
  ["2021-12-02","《男高怪谈》第 4 集预告","https://www.youtube.com/watch?v=C7r70dtCah8"],
  ["2021-12-03","《男高怪谈》第 4 集","https://www.youtube.com/watch?v=lF1acM33e9E"],
@@ -79,10 +112,15 @@ document.addEventListener('visibilitychange',paintProfile)
  document.getElementById('daily').closest('section').after(box)
  const panel=box.querySelector('[aria-live]'),next=box.querySelector('button')
  const picker=document.createElement('select')
- picker.setAttribute('aria-label','翻看 12 月，选择日期或返回今天')
+ picker.setAttribute('aria-label','选择回顾日期或返回今天')
  picker.style.cssText='width:100%;margin-top:8px;padding:5px;color:#255ea3;background:#f5faff;border:1px solid #8db5e5;font:inherit'
- picker.add(new Option('今天 · 翻看 12 月',''))
- for(let n=1;n<=31;n++)picker.add(new Option('12 月 '+n+' 日','12-'+String(n).padStart(2,'0')))
+ picker.add(new Option('今天 · 翻看其他日期',''))
+ for(const month of ['01','12']){
+   const group=document.createElement('optgroup')
+   group.label=Number(month)+' 月'
+   for(let n=1;n<=31;n++)group.append(new Option(group.label+' '+n+' 日',month+'-'+String(n).padStart(2,'0')))
+   picker.add(group)
+ }
  next.after(picker)
  let last
  picker.onchange=()=>{last=null;refresh()}
@@ -111,7 +149,7 @@ document.addEventListener('visibilitychange',paintProfile)
      const [d,title,target]=list[i]
      const photo=/\.(jpg|png)$/.test(target)
      const url=target.startsWith('BV')?'https://www.bilibili.com/video/'+target:target
-     panel.innerHTML='<small>'+(picker.value?'翻看十二月':'同日回顾')+' · '+d.replaceAll('-','.')+'</small><a style="display:block;margin:8px 0 12px" href="'+url+'" target="_blank" rel="noopener">'+(photo?'<img style="display:block;width:100%;max-height:230px;object-fit:contain;margin-bottom:8px" alt="'+title+'" src="'+url+'">':'▷ ')+title+' ↗</a>'
+     panel.innerHTML='<small>'+(picker.value?'往年回顾':'同日回顾')+' · '+d.replaceAll('-','.')+'</small><a style="display:block;margin:8px 0 12px" href="'+url+'" target="_blank" rel="noopener">'+(photo?'<img style="display:block;width:100%;max-height:230px;object-fit:contain;margin-bottom:8px" alt="'+title+'" src="'+url+'">':'▷ ')+title+' ↗</a>'
    }
    next.hidden=list.length<2
    next.onclick=()=>{i=(i+1)%list.length;show()}
