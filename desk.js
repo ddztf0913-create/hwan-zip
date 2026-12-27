@@ -56,7 +56,7 @@ const items=[
 '<figure style="margin:16px 0 0"><figcaption><b>破洞全图鉴</b>　<small>点击查看原图 ↗</small></figcaption><a href="podong-guide.jpg" target="_blank" rel="noopener"><img style="display:block;width:100%;height:auto;margin-top:8px" loading="lazy" src="podong-guide.jpg" alt="TRUZ PODONG 周边全图鉴，含玩偶、挂件、文具和限定系列"></a></figure>'],
 ['身体乳','LOEWE 罗意威身体乳','成员夸庭焕身上好闻，他说自己抹了身体乳。在 DM 里聊起常用的 LOEWE 身体乳，他形容是「番茄、紫苏叶那种香味」。',link('https://x.com/junghwanfeed/status/2085713093942972560','成员聊天 · 粉丝翻译')],
 ['翻唱精选','','',allSongs()],
-['小牛的歌单','','',playlist]]],
+['MP3','','',playlist]]],
 ['庭焕的冰箱','fridge',[
 ['庭焕套餐','2024.12.19　DEX 的冰箱采访 · 정환 정식','这次和庭焕一起打开冰箱的是崔玹硕、尹材赫和 ASAHI。庭焕第一次在节目里公开了自己的便利店搭配，把拉面、炒年糕和芝士做成「庭焕套餐」。哥哥们吃完还说，要不是在打歌期，能吃下四份！',hwanRef('5113378771043980','练习生时期的庭焕定食')+'<br>'+mediaRows('dex')+link('https://sports.khan.co.kr/article/202412201656003/amp','节目报道 · 体育京乡')],
 ['饮料柜','今天喝哪杯？','',hwanPages([['草莓拿铁','以前大家一起点咖啡时，庭焕会选草莓拿铁。',['4965261659340951','草莓拿铁']],['芒果奶昔','后来又有了新欢，换成了芒果奶昔。',['5294277811770296','芒果奶昔']]])],
