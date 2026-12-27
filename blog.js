@@ -18,7 +18,7 @@ const rows=entries.filter(e=>key==='home'||e.kind===key)
 if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true},{kind:'diary',title:'第一篇　为什么叫 HWAN.zip？',body:'想象一下，如果庭焕有一个 2005 年风格的个人博客……\n这里会放一些我觉得有趣并且值得记录的事情！（没有说不放进来的就不有趣的意思嗯对·······）',date:'站长手记'})
 if(key==='videos'||key==='photos')list.innerHTML=(key==='photos'?filmAlbums(true)+uniformPhotos():stageShelf()+allSongs()+birthdayLive())+(key==='photos'?[28]:['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34]).map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>还没有收藏，来添加第一份吧。</p>'
 rows.forEach(show)
-if(key==='home'){if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk()}
+if(key==='home'){if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
 }
 function show(e){
 if(e.candyStory){
@@ -95,35 +95,35 @@ onhashchange=render
 
 const littleFacts=[
 '庭焕会把薯片加进拉面里，还给这吃法取了个名字，叫「라카칩」！',
-'和道荣拍 Vlog 时，那顿麻辣烫吃了 28,000 韩元。',
-'哥哥们一逗他，他就笑得眼睛弯弯的，有时还会像小海豹一样拍手。',
-'拍照时，庭焕常常嘟起嘴，或者偷偷露出一点舌尖。',
-'问庭焕有没有秘密，他说自己连拥有秘密的时间都没有。',
-'明明自己是忙内，被问到谁最像忙内时，庭焕选了 HARUTO。',
-'小时候的庭焕想成为跆拳道运动员，后来还加入了 K-TIGERS 表演团。',
-'据经纪人说，庭焕经常做着造型就打起了瞌睡。',
-'庭焕和朴炡禹都是益山人，还没进 YG 当练习生时就认识了。',
-'庭焕曾经自己掏钱买了 BLACKPINK 的《SQUARE UP》。'
+'和道荣拍 Vlog 时，那顿麻辣烫吃了 28,000 韩元~',
+'哥哥们一逗他，他就笑得眼睛弯弯的，有时还会像小海豹一样拍手~',
+'拍照时，庭焕常常嘟起嘴，或者偷偷露出一点舌尖~',
+'问庭焕有没有秘密，他说自己连拥有秘密的时间都没有~',
+'明明自己是忙内，被问到谁最像忙内时，庭焕选了 HARUTO~',
+'小时候的庭焕想成为跆拳道运动员，后来还加入了 K-TIGERS 表演团~',
+'据经纪人说，庭焕经常做着造型就打起了瞌睡~',
+'庭焕和朴炡禹都是益山人，还没进 YG 当练习生时就认识了~',
+'庭焕曾经自己掏钱买了 BLACKPINK 的《SQUARE UP》~'
 ]
 const weiboFacts=[
-'给小狗取名时，庭焕看着那一身蓬松的毛，想到了棉花糖。于是，家里有了 Candy。',
-'小时候就猜到圣诞老人是爸爸妈妈了。每到圣诞节，庭焕还是会配合地装作不知道。',
-'小小的「恐龙博士」庭焕，居然说自己还没去过家乡益山的恐龙博物馆。',
-'练习生时期想跟哥哥们混熟，庭焕的办法是找个问题，过去搭句话。',
-'在学校遇到同学分软糖，庭焕通常不用拿。打开他的书包，里面每天都有自己带的零食。',
-'以前庭焕拍照有一套自己的分工。给饭菜拍人像，给自己自拍却用美食相机。',
-'有一阵子，大家一起点饮料，哥哥们点咖啡，庭焕那杯是草莓拿铁。',
-'他吃饭有多讲究效率？这一勺才刚送进嘴里，下一勺已经开始准备了。',
-'庭焕饿的时候，曾经特意找来一段据说能让人不那么想吃东西的音乐。',
-'一周追完《星球大战》系列，庭焕身边就陆续出现了星战玩具、背包和 T 恤。',
-'有段时间庭焕很爱收集耳机。到了出道四周年，他说这回收到的是最后一副了。',
-'喜欢看漫画的庭焕，听到有人夸自己像漫画里走出来的人，会特别开心。',
-'新配的眼镜才戴了几天，就跟庭焕玩起了捉迷藏。',
-'庭焕有个写字的小爱好，喜欢画那种能往笔画里面填颜色的空心字。',
-'小时候还上过击剑课。学校里有击剑社，庭焕就这样学了起来。',
-'庭焕也会为了 Candy 吃醋。看到自家小狗跟别人更亲，他还有点委屈。',
-'签售的时候，庭焕常会伸手转一转风扇，让对面的粉丝也能吹到风。',
-'还没成年的时候，庭焕想过长大后要做什么。其中一件就是去买张彩票。'
+'给小狗取名时，庭焕看着那一身蓬松的毛，想到了棉花糖~于是，家里有了 Candy~',
+'小时候就猜到圣诞老人是爸爸妈妈了~每到圣诞节，庭焕还是会配合地装作不知道~',
+'小小的「恐龙博士」庭焕，居然说自己还没去过家乡益山的恐龙博物馆~',
+'练习生时期想跟哥哥们混熟，庭焕的办法是找个问题，过去搭句话~',
+'在学校遇到同学分软糖，庭焕通常不用拿~打开他的书包，里面每天都有自己带的零食~',
+'以前庭焕拍照有一套自己的分工~给饭菜拍人像，给自己自拍却用美食相机~',
+'有一阵子，大家一起点饮料，哥哥们点咖啡，庭焕那杯是草莓拿铁~',
+'他吃饭有多讲究效率？这一勺才刚送进嘴里，下一勺已经开始准备了~',
+'庭焕饿的时候，曾经特意找来一段据说能让人不那么想吃东西的音乐~',
+'一周追完《星球大战》系列，庭焕身边就陆续出现了星战玩具、背包和 T 恤~',
+'有段时间庭焕很爱收集耳机~到了出道四周年，他说这回收到的是最后一副了~',
+'喜欢看漫画的庭焕，听到有人夸自己像漫画里走出来的人，会特别开心~',
+'新配的眼镜才戴了几天，就跟庭焕玩起了捉迷藏~',
+'庭焕有个写字的小爱好，喜欢画那种能往笔画里面填颜色的空心字~',
+'小时候还上过击剑课~学校里有击剑社，庭焕就这样学了起来~',
+'庭焕也会为了 Candy 吃醋~看到自家小狗跟别人更亲，他还有点委屈~',
+'签售的时候，庭焕常会伸手转一转风扇，让对面的粉丝也能吹到风~',
+'还没成年的时候，庭焕想过长大后要做什么~其中一件就是去买张彩票~'
 ]
 const factPool=weiboFacts.concat(littleFacts)
 let littleIndex=Math.floor(Math.random()*weiboFacts.length)
@@ -213,3 +213,66 @@ return '<div style="margin:16px 0"><b>2024.02.10　毕业兼生日直播 🥳</b
 
 
 
+
+function addTravelMap(){
+ const japan='https://ygex.jp/treasure/live/tour.php?id=1002122'
+ const stops=[
+ ['首尔','SEOUL',22,29,'iDcDsVHYuxg','REBOOT · BONA BONA 现场','2023.12.15–17 · 首尔演唱会','https://www.ygfamily.com/ko/news/notice/5711'],
+ ['福冈','FUKUOKA',32,78,'TLAkAUXQamg','WORLD MAP 03 · 福冈篇','2024.01.06 · 福冈巨蛋','https://ygfamily.com/en/news/report/5705'],
+ ['神户','KOBE',48,48,'Hq4TnKQ1FpM','WORLD MAP 04 · 神户篇（上）','2022.12.24–25 · 神户圣诞场',japan],
+ ['大阪','OSAKA',61,73,'VtjMPZgy4yU','大阪美食之旅','2023.01.28–29 · 大阪京瓷巨蛋','https://ygex.jp/treasure/live/tour.php?id=1002234'],
+ ['埼玉','SAITAMA',76,24,'oXDdXarZBUE','WORLD MAP 20 · 埼玉篇','2024.01.12–14 · 埼玉超级竞技场','https://ygex.jp/en/treasure/live/tour.php?id=1002370'],
+ ['东京','TOKYO',84,47,'_3wrxMMDhoM','WORLD MAP 06 · 东京篇','2022.12.31 · 东京体育馆',japan],
+ ['曼谷','BANGKOK',0,0,'eczlPIfuImY','WORLD MAP 12 · 曼谷篇'],
+ ['巴黎','PARIS',0,0,'PTEu9QnZISc','TREASURE MAP 75 · 在巴黎做瑜伽']
+ ]
+ const map=document.createElement('section')
+ map.className='trip'
+ const pin=([city,en,x,y],i)=>'<button type="button" data-stop="'+i+'" style="left:'+x+'%;top:'+y+'%">'+(x?'':'✈ ')+city+(x?'':' · '+en)+'</button>'
+ map.innerHTML=`<h2>✈ 跟着小牛去旅行</h2><style>
+ .trip .sea{position:relative;aspect-ratio:2/1;min-height:180px;overflow:hidden;border:1px solid #80a9d3;background:#cceaff}
+ .trip svg{display:block;width:100%;height:100%;position:absolute}
+ .trip button{font: bold 13px/1.5 "Microsoft YaHei",sans-serif;color:#214f80;background:#fff;border:1px solid #5887b4;box-shadow:2px 2px #4879a54d;white-space:nowrap;padding:4px 7px}
+ .trip .sea button{position:absolute;transform:translate(-50%,-50%)}
+ .trip .sea button[aria-pressed=true]:before{content:"";position:absolute;top:-22px;left:calc(50% - 12px);width:24px;height:21px;background:var(--cow) center/contain no-repeat}
+ .trip .sea button:after{content:"";position:absolute;left:calc(50% - 4px);bottom:-11px;width:6px;height:6px;border:1px solid #284b70;background:#fff}
+ .trip button[aria-pressed=true]{background:#284f89;color:white}
+ .trip .sea button[aria-pressed=true]:after{background:#ff87a6;box-shadow:0 0 0 2px white}
+ .trip .stamps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+ .trip .stamps button{border-style:dashed;font-size:12px;position:static}
+ .trip .postcard{display:flex;align-items:center;gap:12px;padding:10px;background:#f3f9ff;border:1px dashed #97bbe5;flex-wrap:wrap}
+ .trip .postcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid white;box-shadow:1px 1px 3px #9cb9d8}
+ .trip .postcard a{display:block;margin-top:4px}
+ </style><div class="pad"><div class="sea" role="group" aria-label="日韩城市示意图">
+ <svg viewBox="0 0 100 50" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+ <defs><pattern id="ripples" width="13" height="9" patternUnits="userSpaceOnUse"><path fill="#a5d6fb" d="M1 3h3v1H1zM9 7h2v1H9z"/></pattern>
+ <path id="islands" d="M0 0H39V4H34V7H28V11H25V15H28V19H31V25H29V28H26V31H22V28H19V24H21V21H17V18H19V14H13V11H9V15H4V20H0Z M21 34h4v2h-4z M32 36h8v3h2v4h-3v4h-5v-3h-2v-4h-2v-2h2z M39 32h6v-3h9v2h5v-4h6v-3h4v-4h6v-5h4v-5h3v-6h5V0h7v7h-3v7h-3v6h-2v7h-4v3h-3v-3h-3v3h-5v3h-8v4h-5v-4H47v2h-8z M46 37h5v-2h5v4h-4v2h-6z"/></defs>
+ <path fill="url(#ripples)" d="M0 0h100v50H0z"/><use href="#islands" y="1.2" fill="#6eb49c"/><use href="#islands" fill="#b5dfa6"/>
+ <path fill="#89c58e" d="M1 0h24v3H13v3H7v4H1zM24 22h4v4h-4zM63 29h7v2h-7zM82 13h4v5h-4z"/>
+ <path fill="white" d="M44 9h3V7h5v2h3v2H44zM6 39h3v-2h6v2h2v2H6zM84 41h3v-2h5v2h4v2H84z"/>
+ <path fill="#ff87a6" d="M60 12h2v1h1v-1h2v3h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
+ </svg>${stops.slice(0,6).map(pin).join('')}</div>
+ <div class="stamps">${stops.slice(6).map((s,i)=>pin(s,i+6)).join('')}</div>
+ <div class="postcard" aria-live="polite"></div></div>`
+ const cow=document.querySelector('.avatar svg').cloneNode(true)
+ cow.setAttribute('xmlns','http://www.w3.org/2000/svg')
+ map.style.setProperty('--cow','url("data:image/svg+xml,'+encodeURIComponent(cow.outerHTML)+'")')
+ const buttons=map.querySelectorAll('button')
+ function select(i){
+  const [city,en,,,video,title,date,link]=stops[i]
+  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+  const watch='https://www.youtube.com/watch?v='+video
+  const photo=i?'https://i.ytimg.com/vi/'+video+'/hqdefault.jpg':'408311.jpg'
+  const card=map.querySelector('.postcard')
+  card.innerHTML=`<a style="width:32%;max-width:155px;margin:0" href="${i?watch:photo}" target="_blank" rel="noopener"><img loading="lazy" src="${photo}" alt="${i?title+'视频封面':'庭焕的首尔艺高毕业照'}"></a>
+  <div style="flex:1 1 145px"><strong>${city} · ${en}</strong>
+  <a href="${watch}" target="_blank" rel="noopener">▷ ${title} ↗</a>
+  ${date?'<a target="_blank" rel="noopener" href="'+link+'">'+date+' ↗</a>':''}
+  ${i===0?'<a href="408311.jpg" target="_blank" rel="noopener">首尔艺高 · 毕业照 ↗</a>':''}
+  ${i===3?'<a href="https://www.youtube.com/watch?v=sGNVI6fFS68" target="_blank" rel="noopener">▷ WORLD MAP 01 · 大阪篇 ↗</a>':''}</div>`
+  card.querySelector('img').onerror=e=>e.target.parentElement.hidden=true
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>select(i))
+ select(0)
+ feed.querySelector('.desktop').after(map)
+}
