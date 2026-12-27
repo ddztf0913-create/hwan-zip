@@ -23,6 +23,32 @@ const art=[
 '<path d="M1 5h8v1h2v1h9v3h2v3h-1v3h-1v3H1z"/><path fill="#f6b350" d="M2 6h6v1h2v1h9v2H4v4H2z"/><path fill="white" d="M5 9h13v2H5z"/><path fill="#ffe080" d="M5 11h16v1h-1v3h-1v3H3v-2h1v-3h1z"/><path fill="#fff6d0" d="M6 11h14v1H6zM8 14h7v2H8z"/>']
 const link=(url,label)=>'<a target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
 const blog=link('https://blog.naver.com/lopptrd/222935617904','모나 的博客')
+ const recommendations=[
+  ['Overdrive','Post Malone','2023 年《REBOOT》采访里，成员们各自选了一首给自己加油的歌，庭焕选了这首~',842],
+  ['This Is War','MBLAQ','庭焕说小时候特别喜欢这首，还笑着问有谁也听过~',345],
+  ['JIKJIN','TREASURE','聊到这首主打歌时，庭焕说它已经是自己心里的第一名了~',345],
+  ['U','TREASURE','想换个心情的时候，庭焕推荐听这首。他觉得听完心情会变好~',345]
+ ]
+ function setupPlaylist(player){
+  let index=0
+  const screen=player.querySelector('[data-screen]')
+  const tracks=player.querySelectorAll('[data-track]')
+  function choose(n){
+   index=(n+tracks.length)%tracks.length
+   const [song,artist,note,source]=recommendations[index]
+   tracks.forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(index===i))
+    button.style.background=index===i?'#305f96':'#fff'
+    button.style.color=index===i?'white':'#245183'
+   })
+   screen.innerHTML='<small>♫ HWAN.MP3　0'+(index+1)+' / 0'+tracks.length+'</small><br><strong style="font-size:19px">'+song+'</strong><br>'+artist+'<p style="margin:8px 0">'+note+'</p>'+link('https://music.163.com/#/search/m/?s='+encodeURIComponent(artist+' '+song)+'&type=1','网易云搜歌')+'　'+link('https://magazine.weverse.io/article/view/'+source+'?lang=en','采访原文')
+  }
+  tracks.forEach((button,i)=>button.onclick=()=>choose(i))
+  player.querySelector('[data-prev]').onclick=()=>choose(index-1)
+  player.querySelector('[data-next]').onclick=()=>choose(index+1)
+  choose(0)
+ }
+ const playlist='<div data-playlist style="max-width:460px;margin:0 auto;padding:12px;background:#dcecff;border:1px solid #88add4;box-shadow:2px 2px #acc8e5"><div aria-live="polite" data-screen style="background:#edfffa;border:2px inset #98b8cc;padding:12px;color:#204c60"></div><div style="display:flex;justify-content:space-between;margin:10px 0"><button type="button" data-prev>◀ 上一首</button><button type="button" data-next>下一首 ▶</button></div>'+recommendations.map(([song,artist],i)=>'<button type="button" data-track style="width:100%;display:block;text-align:left;margin:4px 0;white-space:normal">0'+(i+1)+'　'+song+' · '+artist+'</button>').join('')+'</div><details style="margin-top:14px"><summary style="cursor:pointer">♡ 听歌小记 · Justin Bieber</summary><p>据粉丝整理的 2022 年 11 月 26 日直播记录，练习生时期 A 组跳过的一首歌，后来成了庭焕最喜欢的比伯歌曲，坐飞机时也在听。记录里没写歌名~</p>'+link('https://www.reddit.com/r/YGTREASURE/comments/z4huak/','直播翻译整理')+'</details>'
 const items=[
 ['庭焕的书包','my bag',[
 ['相机','胶卷相册','',filmAlbums()+'<br><b>庭焕镜头下的 ASAHI</b>'+cameraRoll()],
@@ -30,7 +56,7 @@ const items=[
 '<figure style="margin:16px 0 0"><figcaption><b>破洞全图鉴</b>　<small>点击查看原图 ↗</small></figcaption><a href="podong-guide.jpg" target="_blank" rel="noopener"><img style="display:block;width:100%;height:auto;margin-top:8px" loading="lazy" src="podong-guide.jpg" alt="TRUZ PODONG 周边全图鉴，含玩偶、挂件、文具和限定系列"></a></figure>'],
 ['身体乳','LOEWE 罗意威身体乳','成员夸庭焕身上好闻，他说自己抹了身体乳。在 DM 里聊起常用的 LOEWE 身体乳，他形容是「番茄、紫苏叶那种香味」。',link('https://x.com/junghwanfeed/status/2085713093942972560','成员聊天 · 粉丝翻译')],
 ['翻唱精选','','',allSongs()],
-['耳机','庭焕的耳机里 · Justin Bieber','据粉丝整理的 2022 年 11 月 26 日直播记录，庭焕说，练习生时期 A 组跳过的一首歌，后来成了他最喜欢的比伯歌曲，连坐飞机时也在听。记录里没写歌名。',link('https://www.reddit.com/r/YGTREASURE/comments/z4huak/','直播翻译整理')+'<p>《Confident》和《Go Baby》收在旁边的「翻唱精选」里。</p>']]],
+['小牛的歌单','','',playlist]]],
 ['庭焕的冰箱','fridge',[
 ['庭焕套餐','2024.12.19　DEX 的冰箱采访 · 정환 정식','这次和庭焕一起打开冰箱的是崔玹硕、尹材赫和 ASAHI。庭焕第一次在节目里公开了自己的便利店搭配，把拉面、炒年糕和芝士做成「庭焕套餐」。哥哥们吃完还说，要不是在打歌期，能吃下四份！',hwanRef('5113378771043980','练习生时期的庭焕定食')+'<br>'+mediaRows('dex')+link('https://sports.khan.co.kr/article/202412201656003/amp','节目报道 · 体育京乡')],
 ['饮料柜','今天喝哪杯？','',hwanPages([['草莓拿铁','以前大家一起点咖啡时，庭焕会选草莓拿铁。',['4965261659340951','草莓拿铁']],['芒果奶昔','后来又有了新欢，换成了芒果奶昔。',['5294277811770296','芒果奶昔']]])],
@@ -81,6 +107,8 @@ if(j===group.length){button.click();button.focus();return}
 choices.forEach(c=>c.setAttribute('aria-pressed',String(c===choice)))
 const [,title,body,extra]=group[j]
 panel.querySelector('.note').innerHTML=(title?'<b>'+title+'</b>':'')+(body?'<p>'+body+'</p>':'')+extra
+const player=panel.querySelector('[data-playlist]')
+if(player)setupPlaylist(player)
 })
 choices[0].click()
 })
