@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="desk.css"><title>HWAN.zip · 庭焕的小站</title>
+<style>
+*{box-sizing:border-box}body{margin:32px auto;padding:0 12px;max-width:884px;background:radial-gradient(#c8dced .85px,transparent 1px) 0 0/12px 12px,#eff7ff;color:#25466a;font:14px/1.7 Verdana,"Microsoft YaHei",sans-serif}header,section,nav,dialog{background:white;border:1px solid #7fa4ce;box-shadow:2px 2px #cadbec}header{position:relative;overflow:hidden;background:linear-gradient(#91c5ff,#deefff);height:148px;padding:25px 6%;color:#194c95}svg.sky{position:absolute;inset:0;width:100%;height:100%}h1{font:bold 46px/1.2 Courier New;letter-spacing:-3px;margin:0;text-shadow:3px 3px white}header div{position:relative;font:14px monospace}nav{display:flex;justify-content:center;gap:5%;padding:7px 0;margin:6px 0 16px}a,button{color:#255ea3;cursor:pointer;font:bold 14px monospace;text-decoration:none}a:hover,a.on{text-decoration:underline;text-underline-offset:4px}main{display:grid;grid-template-columns:228px 1fr;gap:16px}section{margin-bottom:15px}h2{font:bold 14px monospace;margin:0;padding:7px 11px;background:linear-gradient(#e1efff,#bbdaff);border-bottom:1px solid #94b7de;color:#1c508b}h2:after{content:'− □';float:right;color:#5984b3}.pad{padding:14px 17px}.center{text-align:center}.avatar{background:#edf6ff;border:1px dashed #99bce2;padding:14px;margin-bottom:9px}small{font:12px monospace;color:#597797}button{background:#edf5ff;border:1px solid #91b0d5;padding:5px 9px;box-shadow:1px 1px #aac4df}button:hover{background:#d5eaff}p{margin:6px 0 12px}footer{text-align:center;font:12px monospace;color:#547098}article{padding:12px 0;border-bottom:1px dashed #bad0ea;white-space:pre-wrap;overflow-wrap:anywhere}article:last-child{border:0}img,video,input,textarea,select{width:100%;max-height:460px}input,textarea,select{margin:6px 0 12px;padding:7px;border:1px solid #90b1d5}dialog{width:min(420px,94%);color:inherit}dialog::backdrop{background:#14396155}#feed{min-width:0}@media(max-width:630px){body{margin:12px auto}main{display:block}header{height:115px}h1{font-size:32px}header div{font-size:11px}nav{gap:3%}.avatar{float:left;width:98px;margin:0 10px 0 0;padding:4px}.avatar svg{width:80px;height:80px}aside .pad{overflow:auto}aside section:nth-child(2){display:none}}
+</style>
+<style>
+header{height:178px}
+header svg.sky{height:72%}
+.calf{position:absolute;bottom:3px;left:0;width:54px;height:39px;pointer-events:none;animation:crossSky 12s linear -1.6s infinite}
+.calf svg{position:absolute;inset:0;width:100%;height:100%;animation:hopSky .8s infinite;transform-origin:bottom}
+.calf:before{content:"";position:absolute;bottom:0;left:9px;width:35px;height:3px;background:#517eb655;animation:hoofShadow .8s infinite}
+.calf .feet{animation:kick .8s steps(1) infinite}
+.calf .tail{animation:wag .4s steps(1) infinite}
+@keyframes crossSky{from{left:-58px}to{left:100%}}
+@keyframes hopSky{0%,100%{transform:scaleY(.9)}10%{transform:none;animation-timing-function:ease-out}48%{transform:translateY(-15px);animation-timing-function:ease-in}88%{transform:none}94%{transform:scaleY(.88)}}
+@keyframes hoofShadow{48%{transform:scaleX(.55);opacity:.35}}
+@keyframes kick{20%{transform:translateY(-1px) scaleX(1.15) translateX(-2px)}82%{transform:none}}
+@keyframes wag{50%{transform:translateY(-1px)}}
+@media(max-width:630px){header{height:148px;padding-top:16px}.calf{width:45px;height:33px;animation-duration:8s}header svg.sky{height:71%}}
+@media(prefers-reduced-motion:reduce){.calf,.calf *,.calf:before{animation:none!important}.calf{left:78%}}
+header{height:204px}
+header .calf{pointer-events:auto;cursor:pointer;background:none;border:none;box-shadow:none;padding:0;z-index:2}
+header .calf:hover{background:none}
+.snack{position:absolute;bottom:23px;width:2px;height:2px}
+.speech{position:absolute;bottom:66px;padding:3px 8px;background:white;color:#194c95;border:2px solid #4972aa;box-shadow:2px 2px #91b4df;font:bold 13px/17px monospace;white-space:nowrap;z-index:3}
+.speech:after{content:'';position:absolute;top:100%;left:45%;width:6px;height:5px;border:solid #4972aa;border-width:0 2px 2px;background:white}
+.sky use{animation:breeze 14s ease-in-out infinite alternate}
+.sky use:nth-of-type(even){animation-delay:-9s}
+.sky path[fill="#fff"]{animation:glint 2.4s steps(3) infinite}
+@keyframes breeze{from{translate:14px 0}to{translate:-36px 0}}
+@keyframes glint{50%{opacity:.24}}
+.king svg{overflow:visible}
+.king svg:root{display:block}
+.crown{display:none}.king .crown{display:block}
+@media(max-width:630px){header{height:181px}.speech{bottom:64px}.sky path[fill="#ff90ae"]{translate:70px -24px}}
+@media(prefers-reduced-motion:reduce){.sky *{animation:none!important}}
+</style><header><svg class="sky" viewBox="0 0 860 146" preserveAspectRatio="none" shape-rendering="crispEdges"><defs><path id="cloud" fill="white" d="M0 60V46H16V32H40V16H56V6H97V16H111V32H134V45H154V60Z"/></defs><use href="#cloud" x="360" y="95"/><use href="#cloud" x="520" y="15"/><use href="#cloud" transform="translate(660 43) scale(1.8)"/><use href="#cloud" transform="translate(-55 105) scale(.9)"/><path fill="#fff" d="M430 24h5v10h10v5h-10v10h-5V39h-10v-5h10zM740 14h4v8h8v4h-8v8h-4v-8h-8v-4h8z"/><path fill="#ff90ae" d="M582 102h8v-6h12v6h6v-6h12v6h8v12h-6v6h-6v6h-7v6h-8v-6h-7v-6h-6v-6h-6z"/></svg><div><h1>HWAN.zip</h1>so jung hwan's mini homepage_</div><button type="button" class="calf" aria-label="点点小牛，听它说话"><svg viewBox="0 0 27 19" shape-rendering="crispEdges" fill="#25385a">
+<path class="tail" d="M6 10H3V8H2V7H0V4H3V7H4V9H6Z"/>
+<path class="feet" d="M5 14h3v4H5zM10 14h2v3h-2zM14 14h2v3h-2zM17 14h3v4h-3z"/>
+<path d="M4 9H5V7H7V6H16V5H13V3H17V1H19V3H22V1H24V4H25V9H27V14H25V15H20V16H5V15H4Z"/>
+<path fill="white" d="M5 10H6V8H8V7H15V8H17V5H19V4H23V5H24V10H25V13H20V15H6V14H5Z"/>
+<path d="M6 8H10V11H9V12H5V10H6ZM12 13H14V12H16V15H12ZM17 5H20V7H19V8H17ZM21 7H22V9H21ZM17 10H19V13H20V14H17Z"/>
+<path fill="#ffa3b9" d="M19 10H26V13H25V14H20V13H19ZM15 4H17V5H15ZM18 9H20V10H18Z"/>
+<path d="M21 11h1v1h-1zM24 11h1v1h-1z"/>
+<path fill="#ffce57" d="M16 14h2v2h-2z"/>
+<path class="crown" d="M16 -4L18 -2L20 -5L22 -2L24 -4V0H16Z" fill="#ffda47" stroke="#af731c" stroke-width=".6"/></svg></button></header><script src="sky.js"></script>
+<nav id="nav"></nav><main><aside><section><h2>☺ profile</h2><div class="pad center"><div class="avatar"><svg width="128" height="114" viewBox="0 0 24 21" shape-rendering="crispEdges"><path fill="#263952" d="M5 6V2H7V1H8V4H16V1H17V2H19V6H23V10H21V11H20V17H18V19H6V17H4V11H3V10H1V6Z"/><path fill="#fff" d="M5 8H7V6H9V5H15V6H17V8H19V16H17V18H7V16H5Z"/><path fill="#263952" d="M6 7h2V5h3v4H9v2H6zM8 11h1v2H8zM15 11h1v2h-1z"/><path fill="#ffb4be" d="M7 14h10v3H7zM5 13h2v1H5zM17 13h2v1h-2z"/><path fill="#643b46" d="M10 15h1v1h-1zM13 15h1v1h-1z"/></svg></div><b>苏庭焕 · 소정환</b><br><small>2005.02.18 / TREASURE</small><br><small style="color:#318359">● online now</small><div id="daily"></div></div></section><section><h2>♡ 庭焕趣事</h2><div class="pad"><p id="fact" aria-live="polite"></p><button id="next">↻ 换一条</button></div></section><section class="jukebox"><h2>♫ mini player</h2><div class="pad"><small>SO JUNG HWAN · 翻唱</small><select aria-label="选择庭焕的翻唱" id="coverSong"></select><div class="tuneBtns"><button id="playTune">▶ 播放</button><button id="skipTune">下一首 ›</button></div><div id="tuneScreen"></div><a id="tuneLink" target="_blank" rel="noopener">B 站观看 ↗</a></div></section><section class="guest"><h2>✎ 留言簿</h2><div class="pad"><small>仅保存在本浏览器</small><form id="guestForm"><textarea aria-label="留言内容" rows="2" placeholder="写下今天的小事…" maxlength="300" required></textarea><button>留下留言 ♡</button></form><div id="guestList"></div></div></section></aside><div id="feed"></div></main>
+<footer>© HWAN.zip · unofficial fan blog · 粉丝自制，非本人主页</footer>
+<style>.mona summary{cursor:pointer;padding:9px 0;color:#255ea3;font-weight:bold;border-top:1px dashed #bad0ea}.mona li{margin-bottom:9px}.mona ol{padding-left:28px}.mona li::marker{color:#567ba5}.mona p{margin:12px 0}</style><style>.clip{margin:6px 0;line-height:1.5}.clip button,.clip a{line-height:1.5;font-family:inherit;font-size:13px;white-space:normal;text-align:left}.clip button[aria-expanded=true]{background:#cce4ff}.clip button[aria-expanded=true]:after{content:" × 收起"}.clip iframe{display:block;border:0;margin:8px 0;width:100%;aspect-ratio:16/9}</style><script src="profile.js"></script><script src="media.js"></script><script src="mona.js"></script><script src="music.js"></script><script src="desk.js"></script><script src="blog.js"></script><script src="extras.js"></script></html>
+
+
+
+
+
+
+
+

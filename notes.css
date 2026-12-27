@@ -1,0 +1,39 @@
+main{align-items:start}
+figure{scroll-margin-top:12px;min-width:0}
+figure:target{outline:2px solid #669bd8}
+figcaption{display:flex;align-items:center;justify-content:space-between;font:bold 16px monospace;margin-top:5px}
+button,textarea,input{box-sizing:border-box;color:#214f86;font:14px/1.5 system-ui;border:1px solid #92b2de;padding:5px 9px}
+button{background:linear-gradient(white,#d8ebff);cursor:pointer;box-shadow:1px 1px #adc7e6}
+button:hover,button[aria-expanded=true]{background:#345e97;color:white}
+textarea,input{width:100%;margin:4px 0;background:#f7fbff}
+textarea{resize:vertical}
+form,article{border-top:1px dashed #adc7e6;margin-top:10px;padding-top:8px;font-size:14px;overflow-wrap:anywhere}
+article p{white-space:pre-wrap;margin:4px 0}
+small{color:#546f91}
+article button{float:right;font-size:12px;padding:1px 6px}
+[role=status]{font-size:13px;color:#884362}
+*{box-sizing:border-box}
+body{max-width:1130px}
+main{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure img{height:auto;aspect-ratio:1;object-fit:cover;display:block}
+figcaption{margin-top:8px}
+figure:hover{border-color:#426caa}
+dialog{width:min(1000px,95vw);padding:0;border:2px solid #6d98c9;color:#244a76;max-height:94dvh;box-shadow:4px 4px #16366042}
+dialog::backdrop{background:#183456a8}
+body:has(dialog[open]){overflow:hidden}
+header,nav{display:flex;align-items:center;justify-content:space-between}
+header{padding:6px 10px;background:linear-gradient(#e0efff,#b7d8ff);font:16px monospace;position:sticky;top:0;z-index:1;border-bottom:1px solid #87abd3}
+header button{padding:0 7px;font-size:19px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) 305px}
+.stage{padding:12px;background:#edf5ff}
+.stage img{display:block;height: min(66dvh,670px);object-fit:contain}
+nav{padding-top:10px}
+aside{padding:16px;max-height:calc(66dvh + 65px);overflow:auto}
+aside>p{font-size:12px;color:#5a759a;margin:0}
+@media(max-width:930px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+body{padding:10px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}figure{padding:5px}figcaption button{font-size:12px;padding:4px}
+.spread{display:block}.stage{padding:7px}.stage img{height:43dvh}aside{max-height:none;padding:12px}h1{font-size:16px}}
+@media(max-width:350px){nav small{display:none}}
+body.embedded{background:transparent}body.embedded>main,body.embedded>h1,body.embedded>p{display:none}.embedded dialog::backdrop{background:transparent}
+html:has(dialog[open]){overflow:hidden}dialog{max-width:calc(100% - 16px)}

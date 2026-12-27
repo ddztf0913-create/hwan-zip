@@ -1,0 +1,76 @@
+.icons{display:grid;grid-template-columns:repeat(3,1fr);padding:10px;gap:5px}
+.icons button{padding:10px 0;border:1px dashed transparent;background:white;box-shadow:none;font: bold 14px "Microsoft YaHei",sans-serif}
+.icons svg{display:block;width:55px;margin:0 auto 7px;filter:drop-shadow(2px 3px #dce7f6)}
+.icons small{display:block;margin-top:4px}
+.icons button:hover,.icons button[aria-expanded=true]{background:#edf6ff;border-color:#83acdc}
+.icons button:hover svg{transform:translateY(-3px)}
+#drawer{margin:0 12px 12px;padding:12px;background:#f4f9ff;border:1px solid #bdd5ed}
+.picks{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.picks button[aria-pressed=true]{background:#315d96;color:white}
+.picks button:last-child{margin-left:auto}
+.note{overflow-wrap:anywhere}
+@media(max-width:450px){.icons button{font-size:12px}.icons svg{width:44px}.picks button{font-size:12px;padding:5px}}
+@media(prefers-reduced-motion:reduce){.icons button:hover svg{transform:none}}
+.music{margin:12px 0}.music>details{border-bottom:1px dashed #bed3e8;padding:6px 0}.music summary{cursor:pointer;color:#235e99;line-height:1.8}.music summary:hover{text-decoration:underline}.track{padding:9px 8px;background:#edf5ff;margin:6px 0}
+.cow-notes>summary{cursor:pointer;list-style:none}.cow-notes>summary::-webkit-details-marker{display:none}.cow-notes>summary h2:after{content:"＋ 展开"}.cow-notes[open]>summary h2:after{content:"− 收起"}.cow-notes>summary:hover h2{background:#c1dcff}.cow-notes .mona>small{display:block;margin-bottom:10px}
+#daily{clear:both;padding-top:9px;font-size:13px}
+.dates{border-top:1px dashed #aecbe8;padding-top:8px;margin-top:8px;display:grid;gap:3px}
+.dates b{color:#254f90;font:700 16px monospace}
+.birthday:after{content:'✦ Happy Birthday, HWAN! ♡';position:absolute;right:4%;top:10px;background:#fff4fa;color:#ab3667;border:2px dashed #ef9abc;padding:3px 7px;font:bold 13px monospace;animation:party 1s steps(2) infinite alternate}
+.birthday .crown{display:block}.birthday .calf svg{overflow:visible}
+@keyframes party{to{transform:translateY(4px);background:#ffe1ee}}
+@media(max-width:630px){.dates{grid-template-columns:1fr 1fr}.birthday:after{font-size:10px;top:81px}}
+@media(prefers-reduced-motion:reduce){.birthday:after{animation:none}}
+@media(max-width:370px){.dates{grid-template-columns:1fr}}
+@media(max-width:630px){.birthday .speech{z-index:4}}
+@media(max-width:440px){.birthday:after{top:1px;right:3px;font-size:9px;padding:1px}}
+.hwan-roll{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin:12px 0}
+.hwan-roll figure{margin:0}
+.hwan-roll figure>a{display:block;padding:12px 5px;background:#233858 repeating-linear-gradient(to right,#edf6ff 0 6px,transparent 6px 13px) center 4px/100% 4px no-repeat;position:relative}
+.hwan-roll figure>a:after{content:"";position:absolute;bottom:4px;left:0;right:0;height:4px;background:repeating-linear-gradient(to right,#edf6ff 0 6px,transparent 6px 13px)}
+.hwan-roll img{display:block;width:100%;height:auto;cursor:zoom-in}
+.hwan-roll figcaption{margin-top:5px;font-size:13px;line-height:1.7}
+@media(min-width:631px){html body{max-width:1080px}body main{grid-template-columns:clamp(212px,23vw,242px) minmax(0,1fr);gap:20px}body header{height:176px}body nav{gap:7%}}
+#feed .film-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#feed .film-grid img{aspect-ratio:1;object-fit:cover}
+#feed .film-grid figcaption{display:flex;align-items:center;justify-content:space-between;padding-top:3px}
+#feed .film-grid figure>a{padding:5px;background:white;border:1px solid #abc6e5;box-shadow:2px 2px #dce7f6}
+#feed .film-grid figure>a:after{display:none}
+#feed .film-grid figure>a:hover{border-color:#3f79bd}
+#filmWindow{padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;background:#203f689c;box-shadow:none;overflow:hidden}
+#filmWindow iframe{border:0;width:100%;height:100%;display:block}
+body:has(#filmWindow[open]){overflow:hidden}
+#guestList{max-height:245px;overflow:auto}
+#guestList button{float:right;padding:1px 5px}
+.guest textarea{resize:vertical;font:inherit}
+@media(max-width:760px){#feed .film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){body main{display:flex;flex-direction:column;gap:0}body aside{display:contents}body aside .guest,body aside .jukebox{order:2}body aside section:first-child{order:0}#feed{order:1}#drawer{margin:0 6px 8px;padding:8px}}
+@media(min-width:631px){body header{height:202px;padding-top:18px}}
+.tuneBtns{display:flex;gap:6px;flex-wrap:wrap}
+.tuneBtns button{flex:1;white-space:nowrap;padding:6px 4px}
+#coverSong{color:#244b79;background:#f5faff;margin-bottom:8px}
+#tuneScreen iframe{display:block;width:100%;height:155px;border:0;margin-top:10px}
+#tuneLink{display:inline-block;margin-top:8px;font-size:12px}
+@media(max-width:630px){body main aside section:nth-child(2){display:block;order:2}}
+.hwan-pages>div{padding:12px 0;border-bottom:1px dashed #b3cee9}
+.hwan-pages>div>b{color:#245891}
+.hwan-pages p{margin:4px 0}
+.hwan-pages a{font-size:13px;display:inline-block}
+.hwan-pages small{display:block;margin:12px 0}
+.candy-intro{display:grid;grid-template-columns:46% 1fr;gap:18px;align-items:center}
+.candy-intro figure{margin:0;background:#fff;padding:6px;border:1px solid #a7c5e6;box-shadow:2px 2px #dce9f9}
+.candy-intro img{display:block;height:auto;cursor:zoom-in}
+.candy-intro figcaption{margin-top:5px;color:#547599;font:12px/1.6 monospace}
+#candy-story a{font-size:13px}
+.candy-clips{margin-top:12px;line-height:2}
+.candy-clips summary{cursor:pointer;color:#265d9a}
+@media(max-width:780px){.candy-intro{grid-template-columns:1fr;gap:12px}.candy-intro figure{max-width:400px}}
+.candy-intro{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}.candy-intro>div{grid-column:1/-1}.candy-intro figure{max-width:none}.candy-intro img{aspect-ratio:1.2;object-fit:contain;background:#edf5ff}@media(max-width:480px){.candy-intro{grid-template-columns:1fr}}
+
+.hair-diary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.hair-diary figure{margin:0;background:white;padding:6px;border:1px solid #91b9ea;box-shadow:2px 2px #dceaff}
+.hair-diary a{display:grid;background:#e8f2ff}
+.hair-diary img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+.hair-diary figcaption{padding:6px 3px 1px;font-size:14px;line-height:1.65}
+.hair-diary small{display:block;color:#476990;font-family:monospace}
+@media(max-width:480px){.hair-diary{grid-template-columns:1fr}}
