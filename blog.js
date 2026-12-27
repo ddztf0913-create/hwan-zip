@@ -289,10 +289,11 @@ function addTravelMap(){
  map.className='trip'
  const pin=([city,en,x,y],i)=>'<button type="button" data-stop="'+i+'" style="left:'+x+'%;top:'+y+'%">'+(x?'':'✈ ')+city+(x?'':' · '+en)+'</button>'
  map.innerHTML=`<h2>✈ 跟着小牛去旅行</h2><style>
- .trip .flight{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;animation:cowFlight 14s linear infinite}
- .trip .flight svg{width:clamp(35px,10%,58px);height:auto;left:0;top:0;filter:drop-shadow(1px 3px 0 #518bc34d)}
- @keyframes cowFlight{0%{transform:translate(-13%,62%)}28%{transform:translate(23%,38%)}50%{transform:translate(48%,18%)}70%{transform:translate(70%,12%)}100%{transform:translate(105%,4%)}}
- @media(prefers-reduced-motion:reduce){.trip .flight{animation:none;transform:translate(47%,20%)}}
+ .trip .pad{position:relative}
+ .trip .flight{position:absolute;left:0;top:0;width:clamp(34px,8%,50px);aspect-ratio:32/18;pointer-events:none;z-index:3;visibility:hidden}
+ .trip .flight svg{display:block;width:100%;height:100%;filter:drop-shadow(1px 3px 0 #518bc34d)}
+ .trip.flying .flight{visibility:visible}
+ .trip.flying .sea button[aria-pressed=true]:before{display:none}
  .trip .sea button{z-index:1}
  .trip .routes{margin-top:12px;border-top:1px dashed #94b7de;padding-top:10px}
  .trip .filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -359,7 +360,46 @@ function addTravelMap(){
   ${i===3?'<a href="https://www.youtube.com/watch?v=sGNVI6fFS68" target="_blank" rel="noopener">▷ WORLD MAP 01 · 大阪篇 ↗</a>':''}</div>`
   card.querySelector('img').onerror=e=>e.target.parentElement.hidden=true
  }
- buttons.forEach((b,i)=>b.onclick=()=>select(i))
+ const plane=map.querySelector('.flight')
+ const pad=map.querySelector('.pad')
+ pad.append(plane)
+ let current=0, pending=0, flying=false
+ function travel(to){
+   pending=to
+   if(flying||to===current)return
+   const origin=buttons[current].getBoundingClientRect()
+   const dest=buttons[to].getBoundingClientRect()
+   const frame=pad.getBoundingClientRect()
+   const x=origin.left+origin.width/2-frame.left
+   const y=origin.top+origin.height/2-frame.top
+   const dx=dest.left+dest.width/2-frame.left-x
+   const dy=dest.top+dest.height/2-frame.top-y
+   const distance=Math.hypot(dx,dy)
+   function land(){
+     current=to
+     flying=false
+     map.classList.remove('flying')
+     select(current)
+     if(pending!==current)travel(pending)
+   }
+   if(!distance||!plane.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){
+     land()
+     return
+   }
+   flying=true
+   map.classList.add('flying')
+   const lift=Math.min(64,distance*.28,Math.max(0,Math.min(y,y+dy)-15))
+   const direction=dx<0?-1:1
+   const frames=Array.from({length:41},(_,k)=>{
+     const t=k/40
+     const angle=Math.atan2(dy-4*lift*(1-2*t),Math.abs(dx))*180/Math.PI+10
+     return {transform:'translate('+(x+dx*t)+'px,'+(y+dy*t-4*lift*t*(1-t))+'px) translate(-50%,-50%) scaleX('+direction+') rotate('+angle+'deg)',opacity:Math.min(1,t*8,(1-t)*8)}
+   })
+   const flight=plane.animate(frames,{duration:Math.min(1650,850+distance*1.8),easing:'ease-in-out',iterations:1})
+   flight.onfinish=land
+   flight.oncancel=land
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>travel(i))
  select(0)
  where.value=""
  showDates()
