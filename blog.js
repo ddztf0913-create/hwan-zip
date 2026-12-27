@@ -241,6 +241,39 @@ return '<div style="margin:16px 0"><b>2024.02.10　毕业兼生日直播 🥳</b
 
 
 function addTravelMap(){
+ const jp=id=>'https://ygex.jp/treasure/live/tour.php?id='+id
+ const yg=id=>'https://ygfamily.com/en/news/report/'+id
+ const notice=id=>'https://www.ygfamily.com/ko/news/notice/'+id
+ const trips=[
+ ['特别舞台','TEU-DAY',notice(5222),'首尔:2021.10.02'],
+ ['演唱会','TRACE',notice(5311),'首尔:2022.04.09–10'],
+ ['演唱会','HELLO',notice(5427),'首尔:2022.11.12–13'],
+ ['演唱会','HELLO',jp(1002122),'札幌:2022.11.26–27 福井:2022.12.03 名古屋:2022.12.06–07 福冈:2022.12.17–18 神户:2022.12.21–22 神户:2022.12.24–25 东京:2022.12.31 埼玉:2023.01.03–04'],
+ ['演唱会','HELLO · 京瓷巨蛋',jp(1002234),'大阪:2023.01.28–29'],
+ ['演唱会','HELLO','https://yg-life.com/archives/180344?lang=en','台北:2023.03.04 吉隆坡:2023.03.11 雅加达:2023.03.18–19 新加坡:2023.04.08 澳门:2023.04.22'],
+ ['演唱会','HELLO','https://yg-life.com/archives/181667?lang=en','曼谷:2023.03.31–04.02 马尼拉:2023.04.14–15'],
+ ['演唱会','HELLO','https://cms.yg-life.com/archives/182560?lang=en','香港:2023.05.20'],
+ ['FM','HELLO AGAIN',jp(1002266),'福冈:2023.09.02–03 神户:2023.09.08–10 横滨:2023.09.16–18 常滑:2023.09.23–24 东京:2023.09.30–10.01'],
+ ['FM','HELLO AGAIN · 东京巨蛋',jp(1002348),'东京:2023.11.12'],
+ ['演唱会','REBOOT',notice(5711),'首尔:2023.12.15–17'],
+ ['演唱会','REBOOT',jp(1002370),'福冈:2024.01.06 埼玉:2024.01.12–14 常滑:2024.01.20–21 大阪:2024.02.03–04 福井:2024.02.10–11 名古屋:2024.02.14–15 广岛:2024.02.22–23 横滨:2024.03.02–03'],
+ ['演唱会','REBOOT',yg(5872),'马尼拉:2024.05.04 香港:2024.05.18 曼谷:2024.05.23–26 吉隆坡:2024.06.22 雅加达:2024.06.29–30'],
+ ['FM','WONDERLAND',jp(1002437),'横滨:2024.07.06–07 广岛:2024.07.13–14 神户:2024.07.18–20 名古屋:2024.07.24–25 东京:2024.08.03–04 福冈:2024.08.10–11'],
+ ['演唱会','REBOOT · FINAL',notice(5802),'首尔:2024.08.15'],
+ ['粉丝演唱会','SPECIAL MOMENT',yg(6816),'首尔:2025.03.28–30'],
+ ['粉丝演唱会','SPECIAL MOMENT',yg(6703),'纽约:2025.04.06 华盛顿:2025.04.08 奥克兰（美国）:2025.04.10 洛杉矶:2025.04.13'],
+ ['粉丝演唱会','SPECIAL MOMENT',jp(1002706),'神户:2025.04.23–24 常滑:2025.05.02–03 北九州:2025.05.05–06 埼玉:2025.05.17–18'],
+ ['演唱会','PULSE ON','https://artist.ygfamily.com/ARTISTS/TREASURE/concert/PULSE-ON/index.html','首尔:2025.10.10–12'],
+ ['演唱会','PULSE ON',jp(1002804),'东京:2025.10.25–26 名古屋:2025.11.07–09 福冈:2025.11.14–16 横滨:2025.11.22–24 横滨:2026.01.10–11 大阪:2026.02.10–11'],
+ ['演唱会','PULSE ON',yg(7218),'澳门:2026.03.06 台北:2026.03.28 马尼拉:2026.04.18 雅加达:2026.04.25–26 新加坡:2026.05.03 香港:2026.05.09 吉隆坡:2026.05.30'],
+ ['演唱会','PULSE ON','https://ygfamily.com/ko/artists/treasure/notice/193','曼谷:2026.05.16'],
+ ['粉丝演唱会','THE STAGE · NEW WAV : LIVE','https://artist.ygfamily.com/ARTISTS/TREASURE/concert/2026fanconcert/index.html','首尔:2026.06.19–21 大阪:2026.07.08–09 横滨:2026.07.18–20 神户:2026.07.25–26 名古屋:2026.08.01–02 福井:2026.08.08–09 福冈:2026.08.22–23 东京:2026.09.05–06'],
+ ['粉丝演唱会','THE STAGE · NEW WAV : LIVE',yg(7511),'香港:2026.09.12 高雄:2026.09.26']
+ ].flatMap(([kind,name,url,dates])=>dates.split(' ').map(pair=>{
+   const [city,date]=pair.split(':')
+   return {kind,name,url,city,date}
+ })).sort((a,b)=>b.date.localeCompare(a.date))
+
  const japan='https://ygex.jp/treasure/live/tour.php?id=1002122'
  const stops=[
  ['首尔','SEOUL',22,29,'iDcDsVHYuxg','REBOOT · BONA BONA 现场','2023.12.15–17 · 首尔演唱会','https://www.ygfamily.com/ko/news/notice/5711'],
@@ -256,6 +289,18 @@ function addTravelMap(){
  map.className='trip'
  const pin=([city,en,x,y],i)=>'<button type="button" data-stop="'+i+'" style="left:'+x+'%;top:'+y+'%">'+(x?'':'✈ ')+city+(x?'':' · '+en)+'</button>'
  map.innerHTML=`<h2>✈ 跟着小牛去旅行</h2><style>
+ .trip .flight{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;animation:cowFlight 14s linear infinite}
+ .trip .flight svg{width:clamp(35px,10%,58px);height:auto;left:0;top:0;filter:drop-shadow(1px 3px 0 #518bc34d)}
+ @keyframes cowFlight{0%{transform:translate(-13%,62%)}28%{transform:translate(23%,38%)}50%{transform:translate(48%,18%)}70%{transform:translate(70%,12%)}100%{transform:translate(105%,4%)}}
+ @media(prefers-reduced-motion:reduce){.trip .flight{animation:none;transform:translate(47%,20%)}}
+ .trip .sea button{z-index:1}
+ .trip .routes{margin-top:12px;border-top:1px dashed #94b7de;padding-top:10px}
+ .trip .filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+ .trip select{font:inherit;color:#21538b;background:white;border:1px solid #91b4d9;padding:4px;max-width:100%}
+ .trip .datesList{max-height:245px;overflow:auto;margin-top:6px}
+ .trip .datesList a{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;padding:8px 2px;border-top:1px dashed #bfd6ee;font-size:13px}
+ .trip .datesList small{font:12px monospace;color:#496d96}
+ .trip .datesList b{color:#214e86}
  .trip .sea{position:relative;aspect-ratio:2/1;min-height:180px;overflow:hidden;border:1px solid #80a9d3;background:#cceaff}
  .trip svg{display:block;width:100%;height:100%;position:absolute}
  .trip button{font: bold 13px/1.5 "Microsoft YaHei",sans-serif;color:#214f80;background:#fff;border:1px solid #5887b4;box-shadow:2px 2px #4879a54d;white-space:nowrap;padding:4px 7px}
@@ -277,15 +322,31 @@ function addTravelMap(){
  <path fill="#89c58e" d="M1 0h24v3H13v3H7v4H1zM24 22h4v4h-4zM63 29h7v2h-7zM82 13h4v5h-4z"/>
  <path fill="white" d="M44 9h3V7h5v2h3v2H44zM6 39h3v-2h6v2h2v2H6zM84 41h3v-2h5v2h4v2H84z"/>
  <path fill="#ff87a6" d="M60 12h2v1h1v-1h2v3h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
- </svg>${stops.slice(0,6).map(pin).join('')}</div>
+ </svg><div class="flight" aria-hidden="true"><svg viewBox="0 0 32 18" shape-rendering="crispEdges">
+ <g transform="rotate(-10 16 9)"><path fill="#24518b" d="M3 4h4v2h2v1h5L10 1h5l7 6h5v1h2v1h2v3h-2v1h-9l-6 5H9l4-5H6v-1H4z"/>
+ <path fill="#fff" d="M5 6h2v2h10l-5-6h2l7 6h5v1h2v1h2v1h-2v1H19l-6 5h-2l5-5H7v-1H6z"/>
+ <path fill="#ff7699" d="M4 5h3v2H4zM12 2h3v2h-2zM11 15h4v1h-4z"/>
+ <path fill="#3777b6" d="M10 9h2v2h-2zM14 9h2v2h-2zM18 9h2v2h-2zM23 8h3v2h-3z"/></g></svg></div>${stops.slice(0,6).map(pin).join('')}</div>
  <div class="stamps">${stops.slice(6).map((s,i)=>pin(s,i+6)).join('')}</div>
- <div class="postcard" aria-live="polite"></div></div>`
+ <div class="postcard" aria-live="polite"></div><div class="routes"><div class="filters"><b>演出足迹</b><select aria-label="演出城市"><option value="">全部城市</option></select><select aria-label="演出类型"><option value="">全部类型</option><option>演唱会</option><option value="FM">FM 见面会</option><option>粉丝演唱会</option><option>特别舞台</option></select></div><div class="datesList" aria-live="polite"></div></div></div>`
  const cow=document.querySelector('.avatar svg').cloneNode(true)
  cow.setAttribute('xmlns','http://www.w3.org/2000/svg')
  map.style.setProperty('--cow','url("data:image/svg+xml,'+encodeURIComponent(cow.outerHTML)+'")')
  const buttons=map.querySelectorAll('button')
+ const [where,what]=map.querySelectorAll('.filters select')
+ const list=map.querySelector('.datesList')
+ for(const city of [...new Set([...trips.map(t=>t.city),...stops.map(s=>s[0])])].sort((a,b)=>a.localeCompare(b,'zh-CN')))where.add(new Option(city,city))
+ function showDates(){
+   const rows=trips.filter(t=>(!where.value||t.city===where.value)&&(!what.value||t.kind===what.value))
+   list.innerHTML=rows.map(t=>'<a target="_blank" rel="noopener" href="'+t.url+'"><small>'+t.date+'</small><b>'+t.city+' · '+t.kind+'</b><span>'+t.name+' ↗</span></a>').join('')||(where.value==='巴黎'?'巴黎目前只收录了旅行视频~':'这个组合暂时没有收录~')
+   list.scrollTop=0
+ }
+ where.onchange=what.onchange=showDates
  function select(i){
   const [city,en,,,video,title,date,link]=stops[i]
+  where.value=city
+  what.value=''
+  showDates()
   buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
   const watch='https://www.youtube.com/watch?v='+video
   const photo=i?'https://i.ytimg.com/vi/'+video+'/hqdefault.jpg':'408311.jpg'
@@ -300,5 +361,7 @@ function addTravelMap(){
  }
  buttons.forEach((b,i)=>b.onclick=()=>select(i))
  select(0)
+ where.value=""
+ showDates()
  feed.querySelector('.desktop').after(map)
 }
