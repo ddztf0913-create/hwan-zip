@@ -2,6 +2,32 @@ const pages={home:'首页',about:'资料',diary:'日记',photos:'相册',videos:
 const box=(name,body)=>'<section><h2>'+name+'</h2><div class="pad">'+body+'</div></section>'
 let entries=[]
 const urls=[]
+let latestOpen=true
+function setupLatest(){
+ const panel=feed.querySelector('#list').parentElement
+ const heading=panel.previousElementSibling
+ panel.id='latestEntries'
+ const toggle=document.createElement('button')
+ toggle.type='button'
+ toggle.setAttribute('aria-controls',panel.id)
+ toggle.style.cssText='display:flex;align-items:center;justify-content:space-between;width:100%;margin:0;padding:7px 11px;font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;box-shadow:none'
+ toggle.textContent=heading.textContent
+ const icon=document.createElement('span')
+ icon.setAttribute('aria-hidden','true')
+ icon.style.color='#5984b3'
+ toggle.append(icon)
+ heading.classList.add('latestHeading')
+ const style=document.createElement('style')
+ style.textContent='h2.latestHeading{padding:0}h2.latestHeading:after{content:none}#latestEntries[hidden]{display:none}'
+ heading.replaceChildren(style,toggle)
+ function sync(){
+   panel.hidden=!latestOpen
+   toggle.setAttribute('aria-expanded',String(latestOpen))
+   icon.textContent=latestOpen?'− □':'+ □'
+ }
+ toggle.onclick=()=>{latestOpen=!latestOpen;sync()}
+ sync()
+}
 function render(){
 urls.splice(0).forEach(u=>URL.revokeObjectURL(u))
 const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
@@ -18,7 +44,7 @@ const rows=entries.filter(e=>key==='home'||e.kind===key)
 if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true},{kind:'diary',title:'第一篇　为什么叫 HWAN.zip？',body:'想象一下，如果庭焕有一个 2005 年风格的个人博客……\n这里会放一些我觉得有趣并且值得记录的事情！（没有说不放进来的就不有趣的意思嗯对·······）',date:'站长手记'})
 if(key==='videos'||key==='photos')list.innerHTML=(key==='photos'?filmAlbums(true)+uniformPhotos():stageShelf()+allSongs()+birthdayLive())+(key==='photos'?[28]:['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34]).map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>还没有收藏，来添加第一份吧。</p>'
 rows.forEach(show)
-if(key==='home'){if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
+if(key==='home'){setupLatest();if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
 }
 function show(e){
 if(e.candyStory){
