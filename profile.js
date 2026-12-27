@@ -19,6 +19,8 @@ document.addEventListener('visibilitychange',paintProfile)
 // 那年今日
 ;(() => {
  const events = [
+ ['2018-12-28','《YG 宝石盒》第 7 集 · 双人组对决','https://www.youtube.com/watch?v=TsTTNIURufE'],
+ ['2025-12-27','团综 · TREASURE 跟津田学「ゴイゴイスー」','https://www.youtube.com/watch?v=RrtBFyKto1Q'],
  ['2020-08-16','BOY · 出道初期的竖版直拍','BV13t4y1Q7VA'],
  ['2020-09-20','I LOVE YOU · 庭焕直拍','BV1jZ4y1N7FX?p=16'],
  ['2020-09-26','音乐中心 · 庭焕直拍','https://www.youtube.com/watch?v=gtQZUIhsfDM'],
@@ -53,13 +55,20 @@ document.addEventListener('visibilitychange',paintProfile)
    box.hidden=!past.length
    if(!past.length)return
    const same=past.filter(([d])=>d.slice(5)===key.slice(5))
-   const list=same.length?same:past
-   let i=same.length?0:day%list.length
+   const dateLabel=key.slice(5).replace('-','.')
+   if(!same.length){
+     panel.textContent=dateLabel+' · 暂无往年同日记录'
+     next.hidden=true
+     next.onclick=null
+     return
+   }
+   const list=same.sort((a,b)=>b[0].localeCompare(a[0]))
+   let i=0
    function show(){
      const [d,title,target]=list[i]
      const photo=/\.(jpg|png)$/.test(target)
      const url=target.startsWith('BV')?'https://www.bilibili.com/video/'+target:target
-     panel.innerHTML='<small>'+(same.length?'同日回顾':'随机回顾')+' · '+d.replaceAll('-','.')+'</small><a style="display:block;margin:8px 0 12px" href="'+url+'" target="_blank" rel="noopener">'+(photo?'<img style="display:block;width:100%;max-height:230px;object-fit:contain;margin-bottom:8px" alt="'+title+'" src="'+url+'">':'▷ ')+title+' ↗</a>'
+     panel.innerHTML='<small>'+'同日回顾'+' · '+d.replaceAll('-','.')+'</small><a style="display:block;margin:8px 0 12px" href="'+url+'" target="_blank" rel="noopener">'+(photo?'<img style="display:block;width:100%;max-height:230px;object-fit:contain;margin-bottom:8px" alt="'+title+'" src="'+url+'">':'▷ ')+title+' ↗</a>'
    }
    next.hidden=list.length<2
    next.onclick=()=>{i=(i+1)%list.length;show()}
