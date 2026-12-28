@@ -2,8 +2,9 @@ const pages={home:'首页',about:'资料',diary:'日记',photos:'相册',videos:
 const box=(name,body)=>'<section><h2>'+name+'</h2><div class="pad">'+body+'</div></section>'
 let entries=[]
 const urls=[]
-let latestOpen=true
-function setupLatest(){
+const panelOpen={home:true,diary:true}
+document.addEventListener('click',e=>{if(e.target.closest('[data-school]'))panelOpen.diary=true})
+function setupLatest(key){
  const panel=feed.querySelector('#list').parentElement
  const heading=panel.previousElementSibling
  panel.id='latestEntries'
@@ -21,11 +22,11 @@ function setupLatest(){
  style.textContent='h2.latestHeading{padding:0}h2.latestHeading:after{content:none}#latestEntries[hidden]{display:none}'
  heading.replaceChildren(style,toggle)
  function sync(){
-   panel.hidden=!latestOpen
-   toggle.setAttribute('aria-expanded',String(latestOpen))
-   icon.textContent=latestOpen?'− □':'+ □'
+   panel.hidden=!panelOpen[key]
+   toggle.setAttribute('aria-expanded',String(panelOpen[key]))
+   icon.textContent=panelOpen[key]?'− □':'+ □'
  }
- toggle.onclick=()=>{latestOpen=!latestOpen;sync()}
+ toggle.onclick=()=>{panelOpen[key]=!panelOpen[key];sync()}
  sync()
 }
 function render(){
@@ -45,7 +46,8 @@ if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true},{kin
 if(key==='photos')list.innerHTML=filmAlbums()+photoCollections()+'<details class="albumGroup"><summary>童年照合集</summary>'+mediaRows(28)+'</details>'
 else if(key==='videos')list.innerHTML=stageShelf()+allSongs()+birthdayLive()+['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34].map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>暂时没有收藏。</p>'
 rows.forEach(show)
-if(key==='home'){setupLatest();if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
+if(key==='home'||key==='diary')setupLatest(key)
+if(key==='home'){if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
 }
 function show(e){
 if(e.candyStory){
