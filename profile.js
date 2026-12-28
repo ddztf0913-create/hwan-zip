@@ -1,11 +1,11 @@
 function profileDay(date){
-const y=date.getFullYear(),today=Date.UTC(y,date.getMonth(),date.getDate())
+const y=date.getUTCFullYear(),today=Date.UTC(y,date.getUTCMonth(),date.getUTCDate())
 let b=Date.UTC(y,1,18)
 if(b<today)b=Date.UTC(y+1,1,18)
 return {today,days:(today-Date.UTC(2020,7,7))/86400000+1,left:(b-today)/86400000}
 }
 function paintProfile(){
-const {today,days,left}=profileDay(new Date())
+const {today,days,left}=profileDay(new Date(Date.now()+9*3600000))
 const badge=document.getElementById('daily')
 if(badge.dataset.day===String(today))return
 badge.dataset.day=today

@@ -24,8 +24,72 @@ ${['饱腹','心情','活力'].map((s,i)=>'<label class="gauge">'+s+'<meter min=
 const yard=$('#yard'),line=$('#petLine'),friends=$('#friends')
 let offset=0,visited='',busy=false,pet,reply,until=0,memory={}
 const korean=()=>new Date(Date.now()+offset+9*3600000)
+function birthdayParty(date){
+ const active=date.getUTCMonth()===1&&date.getUTCDate()===18
+ const old=$('#party218')
+ if(!active&&new URLSearchParams(location.search).get('birthday')!=='preview'){
+  old?.remove()
+  return
+ }
+ if(old)return
+ const party=document.createElement('details')
+ party.id='party218'
+ party.open=true
+ const cake=pixels([
+ '     f    f    f     ',
+ '    fyf  fyf  fyf    ',
+ '     y    y    y     ',
+ '     b    p    b     ',
+ '  g  w  g w g  w  g  ',
+ ' rrr b rrrprrr b rrr ',
+ ' rwr   rwr rwr   rwr ',
+ 'dwrwwwwwrwwwrwwwwwrwd',
+ 'dwwwwwwwwwwwwwwwwwwwd',
+ 'dppwwwpppwwwpppwwwppd',
+ 'dyyypyyyyypyyyyypyyyd',
+ 'dpppppppppppppppppppd',
+ 'dwwwwwwwwwwwwwwwwwwwd',
+ ' ddddddddddddddddddd ',
+ 'bbbbbbbbbbbbbbbbbbbbb'
+ ],{f:'#ff883b',y:'#ffe199',d:'#9e5262',p:'#ff98b0',b:'#5897ca',g:'#55ad77',r:'#ed365c',w:'#fffdf7'})
+ party.innerHTML=`<style>
+ #party218{margin:14px 0;border:1px solid #80a8dc;background:#fff6fa;color:#263952;box-shadow:3px 3px #7092bf44;overflow:hidden;position:relative}
+ #party218 summary{padding:7px 12px;background:linear-gradient(#fff2f6,#ffd3e3);color:#713950;font:bold 15px/1.6 monospace;cursor:pointer}
+ #party218 .partyBody{text-align:center;padding:28px 4px 14px}
+ #party218 .flags{position:absolute;left:0;right:0;height:15px;background:repeating-linear-gradient(90deg,#fb97b2 0 24px,#80bbef 24px 48px,#ffd367 48px 72px);mask:conic-gradient(from 135deg at top,#000 90deg,transparent 0) 0 0/24px 12px no-repeat;mask-repeat:repeat-x}
+ #party218 strong{font-size:clamp(18px,5vw,24px);letter-spacing:2px;color:inherit}
+ #party218 .friends218{display:flex;align-items:end;justify-content:center;gap:4%;margin:12px auto}
+ #party218 svg{width:min(17%,70px);height:auto}
+ #party218 svg:nth-child(2){width:min(36%,147px)}
+ #party218 .out rect[y="0"],#party218 .out rect[y="1"],#party218 .out rect[y="2"]{visibility:hidden}
+ #party218 button{font-size:14px;margin:4px;padding:7px 10px}
+ #party218 .balloon{display:inline-block;width:16px;height:20px;background:#fa83a9;box-shadow:inset 4px 4px #ffffff66;clip-path:polygon(20% 0,80% 0,80% 15%,100% 15%,100% 75%,75% 75%,75% 90%,60% 90%,60% 100%,40% 100%,40% 90%,25% 90%,25% 75%,0 75%,0 15%,20% 15%);margin:0 10px}
+ #party218 .balloon:last-child{background:#79bdf3}
+ body[data-light=night] #party218{background:#342e51;color:#ffedf7}
+ </style><summary>♡ 02.18　HAPPY JUNG HWAN DAY</summary><div class="flags"></div>
+ <div class="partyBody"><strong><i class="balloon"></i>庭焕，生日快乐！<i class="balloon"></i></strong>
+ <div class="friends218" aria-hidden="true">${animal.outerHTML}${cake}${candy}</div>
+ <div aria-live="polite">和小牛、Candy 一起许个愿吧~</div>
+ <button>吹蜡烛</button><button>去留言墙写祝福 ↗</button></div>`
+ $('main').before(party)
+ const [blow,wish]=party.querySelectorAll('button')
+ wish.onclick=()=>$('.guest .pad>button').click()
+ blow.onclick=()=>{
+  const out=party.querySelector('svg:nth-child(2)').classList.toggle('out')
+  blow.textContent=out?'重新点亮':'吹蜡烛'
+  party.querySelector('[aria-live]').textContent=out?'愿庭焕的每个愿望都成真 ♡':'和小牛、Candy 一起许个愿吧~'
+  if(!out||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  for(let i=0;i<42;i++){
+   const bit=document.createElement('i')
+   bit.style.cssText='position:absolute;pointer-events:none;top:0;width:6px;height:9px;left:'+Math.random()*100+'%;background:'+['#fe86ae','#ffd052','#69c3f5','#76ddaf'][i%4]
+   party.append(bit)
+   bit.animate([{transform:'translateY(-12px)'},{transform:'translateY(350px) rotate(480deg)'}],{duration:900+Math.random()*800}).onfinish=()=>bit.remove()
+  }
+ }
+}
 function clock(){
  const date=korean(),hour=date.getUTCHours()
+ birthdayParty(date)
  document.body.dataset.light=hour<5||hour>=19?'night':hour<8?'dawn':hour<17?'day':'sunset'
  $('#kst').textContent='KST '+date.toISOString().slice(11,16)
 }
