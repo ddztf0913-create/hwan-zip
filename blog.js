@@ -42,7 +42,8 @@ ${Object.entries({'出生日期':'2005 年 2 月 18 日','出生地':'韩国全�
 if(key==='about'){feed.insertAdjacentHTML('beforeend',monaProfile());return}
 const rows=entries.filter(e=>key==='home'||e.kind===key)
 if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true},{kind:'diary',title:'第一篇　为什么叫 HWAN.zip？',body:'想象一下，如果庭焕有一个 2005 年风格的个人博客……\n这里会放一些我觉得有趣并且值得记录的事情！（没有说不放进来的就不有趣的意思嗯对·······）',date:'站长手记'})
-if(key==='videos'||key==='photos')list.innerHTML=(key==='photos'?filmAlbums(true)+uniformPhotos():stageShelf()+allSongs()+birthdayLive())+(key==='photos'?[28]:['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34]).map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>暂时没有收藏。</p>'
+if(key==='photos')list.innerHTML=filmAlbums()+uniformPhotos()+'<details class="albumGroup"><summary>童年照合集</summary>'+mediaRows(28)+'</details>'
+else if(key==='videos')list.innerHTML=stageShelf()+allSongs()+birthdayLive()+['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34].map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>暂时没有收藏。</p>'
 rows.forEach(show)
 if(key==='home'){setupLatest();if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
 }
@@ -160,11 +161,11 @@ changeFact.onclick=()=>{
 }
 function uniformPhotos(){
 const photos=[['408311','从首尔艺高毕业啦'],['408312','闪耀的毕业典礼'],['408326','珍贵的毕业回忆'],['20240207n18160','穿校服出席毕业典礼'],['kl-8','黄校服和剪刀手'],['kl-7','车窗边的毕业自拍']]
-return '<div style="margin:16px 0"><b>2024.02.07　校服照相簿</b><div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:16px 10px">'+photos.map(([id,title],i)=>{
+return '<details class="albumGroup"><summary>校服照相簿 · 6 张　2024.02.07</summary><div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:16px 10px">'+photos.map(([id,title],i)=>{
 const src=''+id+(id.startsWith('kl-')?'.webp':'.jpg')
 const source=i>=4?'https://en.kapanlagi.com/korea/officially-graduated-from-high-school-8-photos-of-so-junghwan-the-maknae-of-treasure-who-is-also-a-former-child-model.html':i===3?'https://news.nate.com/view/'+id:'https://enews.imbc.com/News/ViewAmp/'+id
 return `<figure style="margin:0"><a href="${src}" target="_blank" rel="noopener"><img style="display:block;max-height:none;height:auto" loading="lazy" src="${src}" alt="苏庭焕 · ${title}"></a><figcaption style="margin-top:5px">${title}<br><a style="font:12px/1.6 sans-serif" href="${source}" target="_blank" rel="noopener">来源 · ${i>=4?'KapanLagi · 毕业图集':i===3?'Xports News · 고아라':'iMBC · 고대현'} ↗</a></figcaption></figure>`
-}).join('')+'</div></div>'
+}).join('')+'</div></details>'
 }
 
 
