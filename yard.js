@@ -44,7 +44,6 @@ function render(data){
  clock()
  yard.classList.toggle('dozing',data.sleeping)
  yard.querySelectorAll('meter').forEach((m,i)=>{m.value=data[['fed','joy','energy'][i]];m.nextElementSibling.textContent=m.value})
- document.querySelectorAll('#visits b').forEach((b,i)=>b.textContent=String(data[['today','total'][i]]))
  friends.textContent='今天有 '+data.helpers+' 位朋友照顾了小牛 ♡'
  const words={feed:'面包真好吃！냠냠～',pat:data.sleeping?'轻轻摸一下，晚安 ♡':'再摸摸头嘛 ♡',play:'和你玩好开心！',sleep:'让我眯三分钟…',asleep:'嘘，小牛正在睡觉～',wait:'休息一下再来吧～'}
  if(words[data.result]){
