@@ -2,12 +2,11 @@ const pages={home:'首页',about:'资料',diary:'日记',photos:'相册',videos:
 const box=(name,body)=>'<section><h2>'+name+'</h2><div class="pad">'+body+'</div></section>'
 let entries=[]
 const urls=[]
-const panelOpen={home:true,diary:true}
-document.addEventListener('click',e=>{if(e.target.closest('[data-school]'))panelOpen.diary=true})
-function setupLatest(key){
- const panel=feed.querySelector('#list').parentElement
+const panelOpen={home:true,candy:true,school:true}
+document.addEventListener('click',e=>{if(e.target.closest('[data-school]'))panelOpen.school=true})
+function setupLatest(key,panel=feed.querySelector('#list').parentElement){
  const heading=panel.previousElementSibling
- panel.id='latestEntries'
+ panel.id=key==='home'?'latestEntries':key+'Entry'
  const toggle=document.createElement('button')
  toggle.type='button'
  toggle.setAttribute('aria-controls',panel.id)
@@ -19,7 +18,7 @@ function setupLatest(key){
  toggle.append(icon)
  heading.classList.add('latestHeading')
  const style=document.createElement('style')
- style.textContent='h2.latestHeading{padding:0}h2.latestHeading:after{content:none}#latestEntries[hidden]{display:none}'
+ style.textContent='h2.latestHeading{padding:0}h2.latestHeading:after{content:none}.latestHeading+.pad[hidden]{display:none}'
  heading.replaceChildren(style,toggle)
  function sync(){
    panel.hidden=!panelOpen[key]
@@ -47,7 +46,26 @@ if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true})
 if(key==='photos')list.innerHTML=filmAlbums()+photoCollections()+'<details class="albumGroup"><summary>童年照合集</summary>'+mediaRows(28)+'</details>'
 else if(key==='videos')list.innerHTML=stageShelf()+allSongs()+birthdayLive()+['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34].map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>暂时没有收藏。</p>'
 rows.forEach(show)
-if(key==='home'||key==='diary')setupLatest(key)
+if(key==='home')setupLatest(key)
+if(key==='diary'){
+ const container=feed.querySelector('#list')
+ feed.replaceChildren(container)
+ for(const post of [...container.children]){
+  const topic=post.id==='school-story'?'school':'candy'
+  const title=post.querySelector('h3')
+  const section=document.createElement('section')
+  const head=document.createElement('h2'),panel=document.createElement('div')
+  head.textContent='✎ '+title.textContent
+  title.remove()
+  panel.className='pad'
+  post.style.paddingTop='0'
+  if(topic==='school'){post.removeAttribute('id');section.id='school-story'}
+  post.replaceWith(section)
+  panel.append(post)
+  section.append(head,panel)
+  setupLatest(topic,panel)
+ }
+}
 if(key==='home'){if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
 }
 function show(e){
