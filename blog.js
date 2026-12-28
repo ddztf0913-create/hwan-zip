@@ -42,7 +42,7 @@ ${Object.entries({'出生日期':'2005 年 2 月 18 日','出生地':'韩国全�
 if(key==='about'){feed.insertAdjacentHTML('beforeend',monaProfile());return}
 const rows=entries.filter(e=>key==='home'||e.kind===key)
 if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true},{kind:'diary',title:'第一篇　为什么叫 HWAN.zip？',body:'想象一下，如果庭焕有一个 2005 年风格的个人博客……\n这里会放一些我觉得有趣并且值得记录的事情！（没有说不放进来的就不有趣的意思嗯对·······）',date:'站长手记'})
-if(key==='photos')list.innerHTML=filmAlbums()+uniformPhotos()+'<details class="albumGroup"><summary>童年照合集</summary>'+mediaRows(28)+'</details>'
+if(key==='photos')list.innerHTML=filmAlbums()+photoCollections()+'<details class="albumGroup"><summary>童年照合集</summary>'+mediaRows(28)+'</details>'
 else if(key==='videos')list.innerHTML=stageShelf()+allSongs()+birthdayLive()+['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34].map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>暂时没有收藏。</p>'
 rows.forEach(show)
 if(key==='home'){setupLatest();if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
@@ -350,4 +350,17 @@ function addTravelMap(){
  where.value=""
  showDates()
  feed.querySelector('.desktop').after(map)
+}
+
+function photoCollections(){
+ const album=(title,rows)=>'<details class="albumGroup"><summary>'+title+'</summary>'+rows.map(([date,name,url])=>'<p style="padding:10px 0;margin:0;border-top:1px dashed #bad0ea"><small style="display:inline-block;min-width:8em;color:#5376a1">'+date+'</small><a target="_blank" rel="noopener" href="'+url+'">'+name+' ↗</a></p>').join('')+'</details>'
+ return album('哥哥们镜头里的忙内',[
+ ['朴炡禹','最后一次穿校服！庭焕，生日快乐 ♡','https://weverse.io/treasure/artist/4-113689882'],
+ ['道荣','我们庭焕，毕业快乐 🥳','https://weverse.io/treasure/artist/4-150447432'],
+ ['HARUTO','毕业日的 Moment','https://weverse.io/treasure/moment/820062cd7551b46f9bffeaae46d0e443/post/3-150470405']
+ ])+album('每一岁的苏庭焕 · 02.18',[
+ ['2023 · 18 岁','生日礼物 ♡ BIRTHDAY GIFT','https://weverse.io/treasure/media/1-114266392'],
+ ['2024 · 19 岁','生日表情自拍 · EMOJI SELFIE','https://www.reddit.com/r/YGTREASURE/comments/1atmh8h/'],
+ ['2026 · 21 岁','庭焕的生日相册 🕶️','https://weverse.io/treasure/artist/1-170141704']
+ ])
 }
