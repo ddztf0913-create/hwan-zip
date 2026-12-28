@@ -52,70 +52,113 @@ const wall=document.createElement('dialog')
 wall.id='stickyWall'
 wall.setAttribute('aria-label','公开便利贴墙')
 const colors=['#fff1ad','#ffddea','#d7f5e6','#dceaff']
-wall.innerHTML=`<h2>✎ 便利贴墙 <button type="button" aria-label="关闭留言墙">×</button></h2>
-<div class="wallBody"><form id="guestForm">
-<strong>留一张便利贴 ♡</strong>
-<div id="paper"><textarea aria-label="留言内容" required maxlength="200" rows="3" placeholder="写给庭焕，或路过这里的你…"></textarea>
-<input aria-label="署名" maxlength="16" placeholder="署名（可匿名）"></div>
-<div class="inks">${['奶黄','樱粉','薄荷','天蓝'].map((name,i)=>'<input type="radio" name="ink" aria-label="'+name+'" value="'+i+'" style="background:'+colors[i]+'" '+(i?'':'checked')+'>').join('')}<small id="remaining">0 / 200</small></div>
-<small>所有人都能看到。请勿填写联系方式或链接，贴出后无法自行撤回。</small>
-<button type="submit">公开贴上 ♡</button><div role="status"></div></form>
-<div id="notes"></div></div><div class="pages"><button>上一页</button><span></span><button>下一页</button></div>`
+wall.innerHTML=`<h2>✎ 便利贴墙 ♡ <button type="button" aria-label="关闭留言墙">×</button></h2>
+<div class="bar"><button id="writeNote">＋ 贴一张</button><button id="recent">最新留言</button><small id="hint" role="status">点空白处贴留言，滑动看整面墙</small></div>
+<div id="pan"><div id="notes"></div></div>`
 document.body.append(wall)
-const get=s=>wall.querySelector(s),form=get('form'),message=get('textarea'),nick=get('#paper input'),send=get('[type=submit]'),status=get('[role=status]')
+const get=s=>wall.querySelector(s),board=get('#notes'),pan=get('#pan'),hint=get('#hint')
 guest.innerHTML='<div id="peek">正在打开留言墙…</div><button>查看留言墙 / 写一张</button>'
-const peek=guest.firstChild,prev=get('.pages button'),next=get('.pages button:last-child')
-let page=0,request=0
+const peek=guest.firstChild
+const cow=document.querySelector('.avatar svg').cloneNode(true)
+cow.setAttribute('aria-hidden','true');get('h2').prepend(cow)
+let request=0,rows=[],slots=[],draft=null,busy=false,ready=false
 function note(row){
  const el=document.createElement('div'),footer=document.createElement('small')
  el.className='sticky'
  el.style.background=colors[row.color]
  footer.textContent=(row.nickname||'匿名')+' · '+new Date(row.created_at).toLocaleDateString('zh-CN')
- el.append(row.body,footer)
+ const content=document.createElement('div');content.className='noteText';content.textContent=row.body;el.append(content,footer)
  return el
 }
-async function loadPage(n){
- const call=++request
+function place(el,x,y,i){
+ const seed=(i*37+19)%101
+ x=Math.round(Math.min(784,Math.max(22,x??(28+i%4*242+seed%31))))
+ y=Math.round(Math.max(28,y??(38+Math.floor(i/4)*208+seed%53)))
+ const fits=(a,b)=>!slots.some(s=>Math.abs(s.x-a)<213&&Math.abs(s.y-b)<180)
+ if(!fits(x,y)){
+ let best=Infinity,point
+ for(let b=34;b<=Math.max(y,slots.reduce((m,s)=>Math.max(m,s.y),0))+400;b+=194){
+ for(let a=25;a<=780;a+=242){
+ const ax=a+(seed+b)%28,by=b+(a+seed)%11,d=(ax-x)**2+(by-y)**2
+ if(d<best&&fits(ax,by)){best=d;point=[ax,by]}
+ }}
+ ;[x,y]=point
+ }
+ el.style.left=x+'px';el.style.top=y+'px'
+ el.style.setProperty('--tilt',((seed%9)-4)+'deg')
+ el.classList.toggle('pin',i%3===1)
+ board.style.height=Math.max(board.offsetHeight,y+375)+'px'
+ return {x,y,el}
+}
+function focusNote(el){
+ if(!el)return
+ pan.scrollTo({left:el.offsetLeft-30,top:el.offsetTop-40,behavior:'instant'})
+}
+function draw(){
+ board.replaceChildren();board.style.height='';slots=[]
+ for(const row of rows){
+ const el=note(row);el.tabIndex=0
+ board.append(el)
+ slots.push(place(el,row.pos_x,row.pos_y,slots.length))
+ }
+ if(!rows.length)board.innerHTML='<div class="emptyWall">♡ 在这里贴下第一张留言吧</div>'
+}
+async function loadWall(full=true){
+ const id=++request
  try{
- const response=await fetch(api+'?select=nickname,body,color,created_at&order=created_at.desc,id.desc&limit=13&offset='+n*12,{headers,cache:'no-store',signal:AbortSignal.timeout(12000)})
+ let data=[]
+ do{
+ const response=await fetch(api+'?select=nickname,body,color,created_at,pos_x,pos_y&order=created_at.'+(full?'asc,id.asc':'desc,id.desc')+'&limit='+(full?100:1)+'&offset='+data.length,{headers,cache:'no-store',signal:AbortSignal.timeout(12000)})
  if(!response.ok)throw Error()
- const rows=await response.json()
- if(call!==request)return
- page=n
- const board=get('#notes')
- board.replaceChildren(...rows.slice(0,12).map(note))
- if(!rows.length)board.textContent='墙上还空着，来贴第一张吧 ♡'
- if(!n)peek.replaceChildren(rows.length?note(rows[0]):'还没有留言，来贴第一张吧 ♡')
- prev.disabled=!n;next.disabled=rows.length<=12
- get('.pages span').textContent='第 '+(n+1)+' 页'
+ const batch=await response.json()
+ if(id!==request)return
+ data.push(...batch)
+ if(!full||batch.length<100)break
+ }while(true)
+ peek.replaceChildren(data.length?note(data.at(-1)):'还没有留言，来贴第一张吧 ♡')
+ if(full){rows=data;ready=true;draw();focusNote(slots.at(-1)?.el)}
  }catch{
- if(call!==request)return
+ if(id!==request)return
  if(!peek.querySelector('.sticky'))peek.textContent='暂时读不到留言'
- const retry=document.createElement('button')
- retry.textContent='加载失败，点此重试'
- retry.onclick=()=>loadPage(n)
- get('#notes').replaceChildren(retry)
+ if(full)hint.textContent='加载失败，请点「最新留言」重试'
  }
 }
-guest.querySelector('button').onclick=()=>{wall.showModal();loadPage(0)}
+guest.querySelector('button').onclick=()=>{wall.showModal();if(!draft&&!busy){ready=false;loadWall()}}
 get('h2 button').onclick=()=>wall.close()
-prev.onclick=()=>loadPage(page-1)
-next.onclick=()=>loadPage(page+1)
-form.onchange=()=>get('#paper').style.background=colors[form.elements.ink.value]
-message.oninput=()=>get('#remaining').textContent=message.value.length+' / 200'
-form.onsubmit=async e=>{
+get('#recent').onclick=()=>{if(!busy&&!draft){ready=false;hint.textContent='点空白处贴留言，滑动看整面墙';loadWall()}}
+function write(x,y){
+ if(!ready||busy)return
+ if(!draft){
+ const el=document.createElement('form')
+ el.id='guestForm';el.className='sticky'
+ const color=Math.floor(Math.random()*4)
+ el.style.background=colors[color]
+ el.innerHTML='<textarea required maxlength="200" aria-label="留言内容" placeholder="写给庭焕，或路过的你…"></textarea><input aria-label="署名" maxlength="16" placeholder="署名（可匿名）"><div><button type="button">取消</button> <button>公开贴上 ♡</button></div>'
+ board.append(el);draft={el,color}
+ el.querySelector('button').onclick=()=>{if(!busy){el.remove();draft=null;hint.textContent='点空白处贴留言，滑动看整面墙'}}
+ el.onsubmit=publish
+ }
+ Object.assign(draft,place(draft.el,x,y,slots.length))
+ hint.textContent='点别处可移动 · 发布后所有人可见，不能自行撤回'
+ focusNote(draft.el)
+ draft.el.querySelector('textarea').focus({preventScroll:true})
+}
+get('#writeNote').onclick=()=>draft?focusNote(draft.el):write(pan.scrollLeft+48,pan.scrollTop+55)
+board.onclick=e=>{if(e.target===board)write(e.offsetX-95,e.offsetY-75)}
+async function publish(e){
  e.preventDefault()
- const body=message.value.trim(),nickname=nick.value.trim(),color=Number(form.elements.ink.value)
- if(!body||/https?:\/\/|www\./i.test(body+nickname)){status.textContent='请填写不含链接的留言';return}
- send.disabled=message.disabled=nick.disabled=true
- status.textContent='正在贴上…'
+ if(busy)return
+ const {el,color,x:pos_x,y:pos_y}=draft
+ const body=el.querySelector('textarea').value.trim(),nickname=el.querySelector('input').value.trim()
+ if(!body||/https?:\/\/|www\./i.test(body+nickname)){hint.textContent='请填写不含链接的留言';return}
+ busy=true;el.inert=true;hint.textContent='正在贴上…'
  try{
- const res=await fetch(api,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({body,nickname,color}),signal:AbortSignal.timeout(15000)})
- if(!res.ok){const err=await res.json();throw Error(err.message)}
- message.value='';message.oninput();status.textContent='已贴上 ♡'
- await loadPage(0)
- }catch(err){status.textContent=err.message==='slow_down'?'请勿重复留言，或稍后再试':'暂时无法确认发布，请刷新留言墙查看。'}
- finally{send.disabled=message.disabled=nick.disabled=false}
+ const res=await fetch(api,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({body,nickname,color,pos_x,pos_y}),signal:AbortSignal.timeout(15000)})
+ if(!res.ok)throw Error((await res.json()).message)
+ draft=null;el.remove();hint.textContent='已贴上 ♡'
+ await loadWall()
+ }catch(err){hint.textContent=err.message==='slow_down'?'请勿重复留言，或稍后再试':'暂时无法确认发布，请稍后刷新查看'}
+ finally{busy=false;el.inert=false}
 }
 try{
  const old=JSON.parse(localStorage.getItem('hwan.guest')||'[]')
@@ -128,5 +171,5 @@ try{
  guest.append(d)
  }
 }catch{}
-loadPage(0)
+loadWall(false)
 })()
