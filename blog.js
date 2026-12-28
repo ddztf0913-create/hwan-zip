@@ -32,6 +32,7 @@ function setupLatest(key){
 function render(){
 urls.splice(0).forEach(u=>URL.revokeObjectURL(u))
 const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
+document.getElementById('ownerLetter').hidden=key!=='home'
 const savedDesk=document.querySelector(".desktop")
 nav.innerHTML=Object.keys(pages).map(k=>'<a href="#'+k+'" class="'+(key===k?'on':'')+'">'+k+'</a>').join('')
 feed.innerHTML=(key==='home'?box('✉ welcome !','<b>欢迎来到庭焕的小站 ♡</b><p>把喜欢的瞬间，存进这个小小的文件夹里。</p>'):'')+(key==='about'?box('♡ about me / 个人档案',`
@@ -42,7 +43,7 @@ ${Object.entries({'出生日期':'2005 年 2 月 18 日','出生地':'韩国全�
 <p style="margin-top:20px">资料来源　<a href="https://ygfamily.com/en/artists/treasure/profile" target="_blank" rel="noopener">YG 官网</a> · <a href="https://kprofiles.com/junghwan-treasure-profile/" target="_blank" rel="noopener">KProfiles</a> · <a href="https://enews.imbc.com/News/ViewAmp/408311" target="_blank" rel="noopener">iMBC</a><br>延伸阅读　<a href="https://en.namu.wiki/w/%EC%86%8C%EC%A0%95%ED%99%98" target="_blank" rel="noopener">Namu Wiki · 소정환 ↗</a></p>`):box(key==='home'?'✎ latest entries':key+' / '+pages[key],'<div id="list"></div>'))
 if(key==='about'){feed.insertAdjacentHTML('beforeend',monaProfile());return}
 const rows=entries.filter(e=>key==='home'||e.kind===key)
-if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true},{kind:'diary',title:'第一篇　为什么叫 HWAN.zip？',body:'想象一下，如果庭焕有一个 2005 年风格的个人博客……\n这里会放一些我觉得有趣并且值得记录的事情！（没有说不放进来的就不有趣的意思嗯对·······）',date:'站长手记'})
+if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true})
 if(key==='photos')list.innerHTML=filmAlbums()+photoCollections()+'<details class="albumGroup"><summary>童年照合集</summary>'+mediaRows(28)+'</details>'
 else if(key==='videos')list.innerHTML=stageShelf()+allSongs()+birthdayLive()+['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34].map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>暂时没有收藏。</p>'
 rows.forEach(show)
