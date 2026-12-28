@@ -20,9 +20,7 @@ ${['饱腹','心情','活力'].map((s,i)=>'<label class="gauge">'+s+'<meter min=
 <small id="friends">点小牛可以摸摸头 ♡</small>
 <details><summary>饲养日记 ♡</summary>大家照顾的是同一只小牛。点它可以摸头，每次互动后休息 15 秒。小睡 3 分钟，韩国时间 22:00 至次日 06:00 睡觉。睡着也可以轻轻摸头。偶尔 Candy 会来玩～</details>
 </div></section>
-<section id="visits"><h2>✧ visitors</h2><div class="yardPad">
-${['TODAY','TOTAL','BEST'].map(t=>'<div>'+t+'<b>-----</b></div>').join('')}
-<details><summary>访客统计说明</summary>按韩国日期，同一浏览器每天计一次。TOTAL 为上线以来的累计人次，BEST 为单日最高。使用每日随机编号，清理缓存或更换设备会重复计数。</details></div></section>`)
+`)
 const yard=$('#yard'),line=$('#petLine'),friends=$('#friends')
 let offset=0,visited='',busy=false,pet,reply,until=0,memory={}
 const korean=()=>new Date(Date.now()+offset+9*3600000)
@@ -46,7 +44,7 @@ function render(data){
  clock()
  yard.classList.toggle('dozing',data.sleeping)
  yard.querySelectorAll('meter').forEach((m,i)=>{m.value=data[['fed','joy','energy'][i]];m.nextElementSibling.textContent=m.value})
- document.querySelectorAll('#visits b').forEach((b,i)=>b.textContent=String(data[['today','total','peak'][i]]).padStart(5,'0'))
+ document.querySelectorAll('#visits b').forEach((b,i)=>b.textContent=String(data[['today','total'][i]]))
  friends.textContent='今天有 '+data.helpers+' 位朋友照顾了小牛 ♡'
  const words={feed:'面包真好吃！냠냠～',pat:data.sleeping?'轻轻摸一下，晚安 ♡':'再摸摸头嘛 ♡',play:'和你玩好开心！',sleep:'让我眯三分钟…',asleep:'嘘，小牛正在睡觉～',wait:'休息一下再来吧～'}
  if(words[data.result]){
