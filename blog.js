@@ -354,11 +354,7 @@ function addTravelMap(){
 
 function photoCollections(){
  const album=(title,rows,footer="")=>'<details class="albumGroup"><summary>'+title+'</summary>'+rows.map(([date,name,url])=>'<p style="padding:10px 0;margin:0;border-top:1px dashed #bad0ea"><small style="display:inline-block;min-width:8em;color:#5376a1">'+date+'</small><a target="_blank" rel="noopener" href="'+url+'">'+name+' ↗</a></p>').join('')+footer+'</details>'
- return album('哥哥们镜头里的忙内',[
- ['朴炡禹','最后一次穿校服！庭焕，生日快乐 ♡','https://weverse.io/treasure/artist/4-113689882'],
- ['道荣','我们庭焕，毕业快乐 🥳','https://weverse.io/treasure/artist/4-150447432'],
- ['HARUTO','毕业日的 Moment','https://weverse.io/treasure/moment/820062cd7551b46f9bffeaae46d0e443/post/3-150470405']
- ])+album('每一岁的苏庭焕 · 02.18',[
+ return album('每一岁的苏庭焕 · 02.18',[
  ['2023 · 18 岁','生日礼物 ♡ BIRTHDAY GIFT','https://weverse.io/treasure/media/1-114266392'],
  ['2024 · 19 岁','生日表情自拍 · EMOJI SELFIE','https://www.reddit.com/r/YGTREASURE/comments/1atmh8h/'],
  ['2026 · 21 岁','庭焕的生日相册 🕶️','https://weverse.io/treasure/artist/1-170141704']
