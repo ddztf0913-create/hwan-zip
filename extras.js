@@ -53,11 +53,11 @@ wall.id='stickyWall'
 wall.setAttribute('aria-label','公开便利贴墙')
 const colors=['#fff1ad','#ffddea','#d7f5e6','#dceaff']
 wall.innerHTML=`<h2>✎ 便利贴墙 ♡ <button type="button" aria-label="关闭留言墙">×</button></h2>
-<div class="bar"><button id="writeNote">＋ 贴一张</button><button id="recent">最新留言</button><small id="hint" role="status">点空白处贴留言，滑动看整面墙</small></div>
-<div id="pan"><div id="notes"></div></div>`
+<div class="bar"><button id="writeNote">＋ 贴一张</button><button id="recent">最新留言</button><button id="fitWall">全览</button><small id="hint" role="status">点空白处贴留言，滑动看整面墙</small></div>
+<div id="pan"><div id="sheet"><div id="notes"></div></div></div>`
 document.body.append(wall)
 const get=s=>wall.querySelector(s),board=get('#notes'),pan=get('#pan'),hint=get('#hint')
-guest.innerHTML='<div id="peek">正在打开留言墙…</div><button>查看留言墙 / 写一张</button>'
+guest.innerHTML='<div id="peek">正在打开留言墙…</div><button>打开整面留言墙 ↗</button>'
 const peek=guest.firstChild
 const cow=document.querySelector('.avatar svg').cloneNode(true)
 cow.setAttribute('aria-hidden','true');get('h2').prepend(cow)
@@ -90,7 +90,25 @@ function place(el,x,y,i){
  board.style.height=Math.max(board.offsetHeight,y+375)+'px'
  return {x,y,el}
 }
+
+let overview=false
+function viewBoard(fit){
+ overview=fit
+ const scale=fit?Math.min(1,pan.clientWidth/1000):1
+ board.style.transform='scale('+scale+')'
+ const sheet=get('#sheet')
+ sheet.style.width=(1000*scale)+'px'
+ sheet.style.height=Math.ceil(Math.max(board.offsetHeight,pan.clientHeight/scale)*scale)+'px'
+ board.style.minHeight=Math.ceil(pan.clientHeight/scale)+'px'
+ sheet.style.height=Math.ceil(board.offsetHeight*scale)+'px'
+ get('#fitWall').textContent=fit?'放大':'全览'
+ get('#fitWall').hidden=pan.clientWidth>=1000||!!draft
+ if(fit)pan.scrollTo(0,0)
+}
+get('#fitWall').onclick=()=>{viewBoard(!overview);if(!overview)focusNote(slots.at(-1)?.el)}
+window.addEventListener('resize',()=>{if(wall.open)viewBoard(overview&&!draft)})
 function focusNote(el){
+ viewBoard(false)
  if(!el)return
  pan.scrollTo({left:el.offsetLeft-30,top:el.offsetTop-40,behavior:'instant'})
 }
@@ -103,7 +121,7 @@ function draw(){
  }
  if(!rows.length)board.innerHTML='<div class="emptyWall">♡ 在这里贴下第一张留言吧</div>'
 }
-async function loadWall(full=true){
+async function loadWall(full=true,latest=false){
  const id=++request
  try{
  let data=[]
@@ -116,16 +134,21 @@ async function loadWall(full=true){
  if(!full||batch.length<100)break
  }while(true)
  peek.replaceChildren(data.length?note(data.at(-1)):'还没有留言，来贴第一张吧 ♡')
- if(full){rows=data;ready=true;draw();focusNote(slots.at(-1)?.el)}
+ if(full){rows=data;ready=true;draw();hint.textContent='共 '+rows.length+' 张 · 点纸条放大，点空白处贴留言'
+ if(!latest&&pan.clientWidth<1000)viewBoard(true);else if(slots.length)focusNote(slots.at(-1).el);else viewBoard(false)}
  }catch{
  if(id!==request)return
  if(!peek.querySelector('.sticky'))peek.textContent='暂时读不到留言'
  if(full)hint.textContent='加载失败，请点「最新留言」重试'
  }
 }
-guest.querySelector('button').onclick=()=>{wall.showModal();if(!draft&&!busy){ready=false;loadWall()}}
+function openWall(){wall.showModal();if(!draft&&!busy){ready=false;loadWall()}}
+guest.querySelector('button').onclick=openWall
+peek.onclick=openWall
 get('h2 button').onclick=()=>wall.close()
-get('#recent').onclick=()=>{if(!busy&&!draft){ready=false;hint.textContent='点空白处贴留言，滑动看整面墙';loadWall()}}
+wall.onclose=()=>{if(location.hash==='#wall')history.replaceState(null,'','#home')}
+window.addEventListener('hashchange',()=>{if(location.hash==='#wall'&&!wall.open)openWall()})
+get('#recent').onclick=()=>{if(!busy&&!draft){ready=false;hint.textContent='点空白处贴留言，滑动看整面墙';loadWall(true,true)}}
 function write(x,y){
  if(!ready||busy)return
  if(!draft){
@@ -135,7 +158,7 @@ function write(x,y){
  el.style.background=colors[color]
  el.innerHTML='<textarea required maxlength="200" aria-label="留言内容" placeholder="写给庭焕，或路过的你…"></textarea><input aria-label="署名" maxlength="16" placeholder="署名（可匿名）"><div><button type="button">取消</button> <button>公开贴上 ♡</button></div>'
  board.append(el);draft={el,color}
- el.querySelector('button').onclick=()=>{if(!busy){el.remove();draft=null;hint.textContent='点空白处贴留言，滑动看整面墙'}}
+ el.querySelector('button').onclick=()=>{if(!busy){el.remove();draft=null;viewBoard(pan.clientWidth<1000);hint.textContent='点空白处贴留言，滑动看整面墙'}}
  el.onsubmit=publish
  }
  Object.assign(draft,place(draft.el,x,y,slots.length))
@@ -144,7 +167,7 @@ function write(x,y){
  draft.el.querySelector('textarea').focus({preventScroll:true})
 }
 get('#writeNote').onclick=()=>draft?focusNote(draft.el):write(pan.scrollLeft+48,pan.scrollTop+55)
-board.onclick=e=>{if(e.target===board)write(e.offsetX-95,e.offsetY-75)}
+board.onclick=e=>{if(overview&&e.target.closest('.sticky')){focusNote(e.target.closest('.sticky'));return}if(e.target===board)write(e.offsetX-95,e.offsetY-75)}
 async function publish(e){
  e.preventDefault()
  if(busy)return
@@ -156,7 +179,7 @@ async function publish(e){
  const res=await fetch(api,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({body,nickname,color,pos_x,pos_y}),signal:AbortSignal.timeout(15000)})
  if(!res.ok)throw Error((await res.json()).message)
  draft=null;el.remove();hint.textContent='已贴上 ♡'
- await loadWall()
+ await loadWall(true,true)
  }catch(err){hint.textContent=err.message==='slow_down'?'请勿重复留言，或稍后再试':'暂时无法确认发布，请稍后刷新查看'}
  finally{busy=false;el.inert=false}
 }
@@ -171,5 +194,5 @@ try{
  guest.append(d)
  }
 }catch{}
-loadWall(false)
+if(location.hash==='#wall')openWall();else loadWall(false)
 })()
