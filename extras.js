@@ -91,8 +91,21 @@ function place(el,x,y,i){
  return {x,y,el}
 }
 
+const narrow=matchMedia('(max-width:700px)')
+let compact=true
+function mobileView(){
+ const active=narrow.matches&&compact
+ wall.classList.toggle('compact',active)
+ if(active){
+ get('#fitWall').hidden=!!draft
+ get('#fitWall').textContent='自由墙'
+ if(!draft)hint.textContent='共 '+rows.length+' 张 · 点纸条展开，向下滑动查看更多'
+ }
+ return active
+}
 let overview=false
 function viewBoard(fit){
+ if(mobileView()){overview=false;return}
  overview=fit
  const scale=fit?Math.min(1,pan.clientWidth/1000):1
  board.style.transform='scale('+scale+')'
@@ -101,15 +114,16 @@ function viewBoard(fit){
  sheet.style.height=Math.ceil(Math.max(board.offsetHeight,pan.clientHeight/scale)*scale)+'px'
  board.style.minHeight=Math.ceil(pan.clientHeight/scale)+'px'
  sheet.style.height=Math.ceil(board.offsetHeight*scale)+'px'
- get('#fitWall').textContent=fit?'放大':'全览'
+ get('#fitWall').textContent=narrow.matches?'双列':fit?'放大':'全览'
  get('#fitWall').hidden=pan.clientWidth>=1000||!!draft
  if(fit)pan.scrollTo(0,0)
 }
-get('#fitWall').onclick=()=>{viewBoard(!overview);if(!overview)focusNote(slots.at(-1)?.el)}
+get('#fitWall').onclick=()=>{if(narrow.matches){compact=!compact;viewBoard(true);pan.scrollTop=0;return}viewBoard(!overview);if(!overview)focusNote(slots.at(-1)?.el)}
 window.addEventListener('resize',()=>{if(wall.open)viewBoard(overview&&!draft)})
 function focusNote(el){
  viewBoard(false)
  if(!el)return
+ if(wall.classList.contains('compact')){pan.scrollTop=el.offsetTop-20;return}
  pan.scrollTo({left:el.offsetLeft-30,top:el.offsetTop-40,behavior:'instant'})
 }
 function draw(){
@@ -135,14 +149,14 @@ async function loadWall(full=true,latest=false){
  }while(true)
  peek.replaceChildren(data.length?note(data.at(-1)):'还没有留言，来贴第一张吧 ♡')
  if(full){rows=data;ready=true;draw();hint.textContent='共 '+rows.length+' 张 · 点纸条放大，点空白处贴留言'
- if(!latest&&pan.clientWidth<1000)viewBoard(true);else if(slots.length)focusNote(slots.at(-1).el);else viewBoard(false)}
+ if(!latest&&pan.clientWidth<1000){viewBoard(true);pan.scrollTop=0}else if(slots.length)focusNote(slots.at(-1).el);else viewBoard(false)}
  }catch{
  if(id!==request)return
  if(!peek.querySelector('.sticky'))peek.textContent='暂时读不到留言'
  if(full)hint.textContent='加载失败，请点「最新留言」重试'
  }
 }
-function openWall(){wall.showModal();if(!draft&&!busy){ready=false;loadWall()}}
+function openWall(){compact=true;wall.showModal();mobileView();if(!draft&&!busy){ready=false;loadWall()}}
 guest.querySelector('button').onclick=openWall
 peek.onclick=openWall
 get('h2 button').onclick=()=>wall.close()
@@ -167,7 +181,14 @@ function write(x,y){
  draft.el.querySelector('textarea').focus({preventScroll:true})
 }
 get('#writeNote').onclick=()=>draft?focusNote(draft.el):write(pan.scrollLeft+48,pan.scrollTop+55)
-board.onclick=e=>{if(overview&&e.target.closest('.sticky')){focusNote(e.target.closest('.sticky'));return}if(e.target===board)write(e.offsetX-95,e.offsetY-75)}
+board.onclick=e=>{
+ if(wall.classList.contains('compact')){
+ const card=e.target.closest('.sticky')
+ if(card&&card!==draft?.el){card.classList.toggle('wide');return}
+ if(e.target===board)write(e.offsetX*1000/board.clientWidth-95,e.offsetY-75)
+ return
+ }
+ if(overview&&e.target.closest('.sticky')){focusNote(e.target.closest('.sticky'));return}if(e.target===board)write(e.offsetX-95,e.offsetY-75)}
 async function publish(e){
  e.preventDefault()
  if(busy)return
