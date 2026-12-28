@@ -38,8 +38,8 @@ article{position:absolute;top:44%;left:58%;transform:translate(-50%,-50%);width:
 article header{position:sticky;top:0}
 section{text-align:center;padding:22px 10px;min-height:120px}
 section button{margin:4px}
-#file{background:white;border:1px dashed #a1c7ed;box-shadow:none}
-#file svg{width:80px;height:70px}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 4px}.sheet .sticker{min-width:0;padding:6px 0;font-size:13px;background:white;border:1px dashed #a1c7ed;box-shadow:none}
+.sticker svg{width:min(72px,90%);height:auto}
 small{display:block;padding:6px 10px;background:#eaf4ff;border-top:1px solid #aec8e5}
 #start{background:#a1e5bc;font-weight:bold}
 #task{font-size:14px}
@@ -98,19 +98,47 @@ function save(canvas,name){
  a.href=canvas.toDataURL()
  a.click()
 }
-const sticker=new Image()
-sticker.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cow.outerHTML)
+const dot='M8 11h1v2H8z'
+const happy='M7 12h1v-1h1v1h1v1H9v-1H8v1H7z'
+const sleep='M7 11h1v1h1v-1h1v1H9v1H8v-1H7z'
+const heart='M6 10h2v1h1v-1h2v2h-1v1H9v1H8v-1H7v-1H6z'
+const stickers=[
+ ['小牛贴纸'],
+ ['开心',happy,happy],
+ ['眨眼',dot,'M7 12h1v-1H7v-1h1v1h2v1H8v1H7z','<path fill="#ff6592" d="M19 2h2v1h1V2h2v2h-1v1h-1v1h-1V5h-1V4h-1z"/>'],
+ ['心动',heart,heart,'','#ed4274'],
+ ['委屈',dot,dot,'<path fill="#62c8ff" d="M7 13h2v4H7zM15 13h2v4h-2z"/>'],
+ ['晚安',sleep,sleep,'<path fill="#4377be" d="M20 0h4v2h-1v1h-1v1h2v1h-4V3h1V2h1V1h-2z"/>']
+].map(([name,left,right,extra='',color='#263952'])=>{
+ const svg=cow.cloneNode(true)
+ if(left){
+  const patch=svg.querySelectorAll('path')[2]
+  patch.setAttribute('d',patch.getAttribute('d').split('M8 11')[0])
+  svg.insertAdjacentHTML('beforeend','<g fill="'+color+'"><path d="'+left+'"/><path transform="translate(24 0) scale(-1 1)" d="'+right+'"/></g>'+extra)
+ }
+ const img=new Image()
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)
+ return {name,svg,img}
+})
 function openApp(i){
  win.hidden=task.hidden=false
  task.textContent=$('article span').textContent=names[i]
  win.classList.toggle('paint',i===1)
- $('small').textContent=['0 个项目','16 × 16　·　画作只在本页保留，刷新前记得保存','庭焕语录.txt','1 个文件　·　点击保存透明贴纸'][i]
- content.innerHTML=['<p>回收站是空的。</p>','<div id="palette"></div><button id="clear">清空</button><button id="save">保存 PNG</button>','<p>还没有收录语录。</p>','<button id="file">'+cow.outerHTML+'小牛贴纸.png</button>'][i]
- if(i===3)$('#file').onclick=()=>{
-  const c=document.createElement('canvas')
-  c.width=384;c.height=336
-  c.getContext('2d').drawImage(sticker,0,0)
-  save(c,'小牛贴纸')
+ $('small').textContent=['0 个项目','16 × 16　·　画作只在本页保留，刷新前记得保存','庭焕语录.txt','' + stickers.length + ' 个文件　·　点击保存透明贴纸'][i]
+ content.innerHTML=['<p>回收站是空的。</p>','<div id="palette"></div><button id="clear">清空</button><button id="save">保存 PNG</button>','<p>还没有收录语录。</p>',''][i]
+ content.classList.toggle('sheet',i===3)
+ if(i===3)for(const {name,svg,img} of stickers){
+  const button=document.createElement('button')
+  button.className='sticker'
+  button.append(svg,name+'.png')
+  button.onclick=async()=>{
+   await img.decode()
+   const c=document.createElement('canvas')
+   c.width=384;c.height=336
+   c.getContext('2d').drawImage(img,0,0)
+   save(c,name)
+  }
+  content.append(button)
  }
  if(i===1){
   content.prepend(paint)
