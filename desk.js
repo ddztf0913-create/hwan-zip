@@ -23,7 +23,11 @@ const art=[
 '<path d="M1 5h8v1h2v1h9v3h2v3h-1v3h-1v3H1z"/><path fill="#f6b350" d="M2 6h6v1h2v1h9v2H4v4H2z"/><path fill="white" d="M5 9h13v2H5z"/><path fill="#ffe080" d="M5 11h16v1h-1v3h-1v3H3v-2h1v-3h1z"/><path fill="#fff6d0" d="M6 11h14v1H6zM8 14h7v2H8z"/>']
 const link=(url,label)=>'<a target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
 const blog=link('https://blog.naver.com/lopptrd/222935617904','모나 的博客')
+ const momentNote='2026.07.20 · Weverse Moment（粉丝存档）'
  const recommendations=[
+  ['Chrome Heartbreaker','Post Malone',momentNote,null],
+  ['Everything Hallelujah','Justin Bieber',momentNote,null],
+  ['Dynamite','BTS',momentNote,null],
   ['Overdrive','Post Malone','2023 年《REBOOT》采访里，成员们各自选了一首给自己加油的歌，庭焕选了这首~',842],
   ['This Is War','MBLAQ','庭焕说小时候特别喜欢这首，还笑着问有谁也听过~',345],
   ['JIKJIN','TREASURE','聊到这首主打歌时，庭焕说它已经是自己心里的第一名了~',345],
@@ -41,7 +45,7 @@ const blog=link('https://blog.naver.com/lopptrd/222935617904','모나 的博客'
     button.style.background=index===i?'#305f96':'#fff'
     button.style.color=index===i?'white':'#245183'
    })
-   screen.innerHTML='<small>♫ HWAN.MP3　0'+(index+1)+' / 0'+tracks.length+'</small><br><strong style="font-size:19px">'+song+'</strong><br>'+artist+'<p style="margin:8px 0">'+note+'</p>'+link('https://music.163.com/#/search/m/?s='+encodeURIComponent(artist+' '+song)+'&type=1','网易云搜歌')+'　'+link('https://magazine.weverse.io/article/view/'+source+'?lang=en','采访原文')
+   screen.innerHTML='<small>♫ HWAN.MP3　0'+(index+1)+' / 0'+tracks.length+'</small><br><strong style="font-size:19px">'+song+'</strong><br>'+artist+'<p style="margin:8px 0">'+note+'</p>'+link('https://music.163.com/#/search/m/?s='+encodeURIComponent(artist+' '+song)+'&type=1','网易云搜歌')+'　'+(source?link('https://magazine.weverse.io/article/view/'+source+'?lang=en','采访原文'):link('https://x.com/search?q='+encodeURIComponent('from:SOJUNGHWAN_TH 260720 Hallelujah'),'查找存档'))
   }
   tracks.forEach((button,i)=>button.onclick=()=>choose(i))
   player.querySelector('[data-prev]').onclick=()=>choose(index-1)
