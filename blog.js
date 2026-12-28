@@ -353,7 +353,7 @@ function addTravelMap(){
 }
 
 function photoCollections(){
- const album=(title,rows)=>'<details class="albumGroup"><summary>'+title+'</summary>'+rows.map(([date,name,url])=>'<p style="padding:10px 0;margin:0;border-top:1px dashed #bad0ea"><small style="display:inline-block;min-width:8em;color:#5376a1">'+date+'</small><a target="_blank" rel="noopener" href="'+url+'">'+name+' ↗</a></p>').join('')+'</details>'
+ const album=(title,rows,footer="")=>'<details class="albumGroup"><summary>'+title+'</summary>'+rows.map(([date,name,url])=>'<p style="padding:10px 0;margin:0;border-top:1px dashed #bad0ea"><small style="display:inline-block;min-width:8em;color:#5376a1">'+date+'</small><a target="_blank" rel="noopener" href="'+url+'">'+name+' ↗</a></p>').join('')+footer+'</details>'
  return album('哥哥们镜头里的忙内',[
  ['朴炡禹','最后一次穿校服！庭焕，生日快乐 ♡','https://weverse.io/treasure/artist/4-113689882'],
  ['道荣','我们庭焕，毕业快乐 🥳','https://weverse.io/treasure/artist/4-150447432'],
@@ -362,5 +362,8 @@ function photoCollections(){
  ['2023 · 18 岁','生日礼物 ♡ BIRTHDAY GIFT','https://weverse.io/treasure/media/1-114266392'],
  ['2024 · 19 岁','生日表情自拍 · EMOJI SELFIE','https://www.reddit.com/r/YGTREASURE/comments/1atmh8h/'],
  ['2026 · 21 岁','庭焕的生日相册 🕶️','https://weverse.io/treasure/artist/1-170141704']
- ])
+ ],'<div style="border-top:1px dashed #bad0ea;padding:12px 0"><b>在 X 找生日照</b><br><small>@treasuremembers · 2 月 17–19 日的带图帖</small><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+[2021,2022,2023,2024,2025,2026].map(year=>{
+ const query='from:treasuremembers since:'+year+'-02-17 until:'+year+'-02-20 filter:images'
+ return '<a style="padding:4px 10px;border:1px solid #88add4;background:#edf6ff" target="_blank" rel="noopener" href="https://x.com/search?q='+encodeURIComponent(query)+'&amp;f=live">'+year+' ↗</a>'
+ }).join('')+'</div></div>')
 }
