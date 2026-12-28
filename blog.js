@@ -33,16 +33,16 @@ urls.splice(0).forEach(u=>URL.revokeObjectURL(u))
 const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
 const savedDesk=document.querySelector(".desktop")
 nav.innerHTML=Object.keys(pages).map(k=>'<a href="#'+k+'" class="'+(key===k?'on':'')+'">'+k+'</a>').join('')
-feed.innerHTML=(key==='home'?box('✉ welcome !','<b>欢迎来到庭焕的小站 ♡</b><p>把喜欢的瞬间，存进这个小小的文件夹里。</p><button onclick="add()">＋ 写日记 / 加照片或视频</button>'):'')+(key==='about'?box('♡ about me / 个人档案',`
+feed.innerHTML=(key==='home'?box('✉ welcome !','<b>欢迎来到庭焕的小站 ♡</b><p>把喜欢的瞬间，存进这个小小的文件夹里。</p>'):'')+(key==='about'?box('♡ about me / 个人档案',`
 <b style="font-size:20px">苏庭焕　소정환</b><br><small>SO JUNG HWAN　/　TREASURE</small>
 ${Object.entries({'出生日期':'2005 年 2 月 18 日','出生地':'韩国全北益山市','国籍':'韩国','星座 / 生肖':'水瓶座 · 鸡','血型':'B 型','所属公司':'YG Entertainment','组合':'TREASURE · 忙内','出道日期':'2020 年 8 月 7 日','队内担当':'声乐、舞蹈','MBTI':'ISTJ（原博记录）','就读学校':'益山金马小学 → 新水中学 → 首尔表演艺术高中'}).map(([k,v])=>'<div style="display:grid;grid-template-columns:6em auto;border-bottom:1px dashed #bad0ea;padding:6px 0"><span style="color:#597797">'+k+'</span>'+v+'</div>').join('')}
 <p style="margin-top:15px">出道前，庭焕曾是跆拳道表演团 K-TIGERS 的一员。2024 年 2 月 7 日，他参加了首尔艺高的毕业典礼。</p>
 <a href="#diary" data-school>翻开日记 · 首尔艺高的苏庭焕 →</a>
-<p style="margin-top:20px">资料来源　<a href="https://ygfamily.com/en/artists/treasure/profile" target="_blank" rel="noopener">YG 官网</a> · <a href="https://kprofiles.com/junghwan-treasure-profile/" target="_blank" rel="noopener">KProfiles</a> · <a href="https://enews.imbc.com/News/ViewAmp/408311" target="_blank" rel="noopener">iMBC</a><br>延伸阅读　<a href="https://en.namu.wiki/w/%EC%86%8C%EC%A0%95%ED%99%98" target="_blank" rel="noopener">Namu Wiki · 소정환 ↗</a></p>`):box(key==='home'?'✎ latest entries':key+' / '+pages[key],(key==='home'?'':'<button onclick="add()">＋ 添加内容</button>')+'<div id="list"></div>'))
+<p style="margin-top:20px">资料来源　<a href="https://ygfamily.com/en/artists/treasure/profile" target="_blank" rel="noopener">YG 官网</a> · <a href="https://kprofiles.com/junghwan-treasure-profile/" target="_blank" rel="noopener">KProfiles</a> · <a href="https://enews.imbc.com/News/ViewAmp/408311" target="_blank" rel="noopener">iMBC</a><br>延伸阅读　<a href="https://en.namu.wiki/w/%EC%86%8C%EC%A0%95%ED%99%98" target="_blank" rel="noopener">Namu Wiki · 소정환 ↗</a></p>`):box(key==='home'?'✎ latest entries':key+' / '+pages[key],'<div id="list"></div>'))
 if(key==='about'){feed.insertAdjacentHTML('beforeend',monaProfile());return}
 const rows=entries.filter(e=>key==='home'||e.kind===key)
 if(['home','diary'].includes(key))rows.push({candyStory:true},{school:true},{kind:'diary',title:'第一篇　为什么叫 HWAN.zip？',body:'想象一下，如果庭焕有一个 2005 年风格的个人博客……\n这里会放一些我觉得有趣并且值得记录的事情！（没有说不放进来的就不有趣的意思嗯对·······）',date:'站长手记'})
-if(key==='videos'||key==='photos')list.innerHTML=(key==='photos'?filmAlbums(true)+uniformPhotos():stageShelf()+allSongs()+birthdayLive())+(key==='photos'?[28]:['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34]).map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>还没有收藏，来添加第一份吧。</p>'
+if(key==='videos'||key==='photos')list.innerHTML=(key==='photos'?filmAlbums(true)+uniformPhotos():stageShelf()+allSongs()+birthdayLive())+(key==='photos'?[28]:['stew','snacks','dex','button','sopa','iksan','reels','mv',1,5,31,34]).map(n=>'<article>'+mediaRows(n)+'</article>').join('');else if(!rows.length)list.innerHTML='<p>暂时没有收藏。</p>'
 rows.forEach(show)
 if(key==='home'){setupLatest();if(savedDesk)feed.firstElementChild.after(savedDesk);else addDesk();addTravelMap()}
 }
@@ -108,12 +108,7 @@ media.controls=true
 media.preload='metadata'
 el.append(media)
 }
-if(e.id){
-const del=document.createElement('button')
-del.textContent='删除'
-del.onclick=()=>{if(confirm('确定删除这条收藏？'))change(store=>store.delete(e.id))}
-el.append(del)
-}
+
 list.append(el)
 }
 render()
@@ -163,56 +158,6 @@ changeFact.onclick=()=>{
  littleIndex=(littleIndex+1)%factPool.length
  showFact()
 }
-const modal=document.createElement('dialog')
-modal.innerHTML='<form><h2>＋ 新收藏</h2><label>分类<select name="kind"><option value="diary">日记 / 趣事</option><option value="photos">照片</option><option value="videos">视频</option></select></label><label>标题<input required maxlength="90" name="heading" pattern=".*\\S.*"></label><label>正文 / 出处<textarea rows="5" name="body"></textarea></label><input type="file" name="asset"><p>仅保存在当前浏览器，请保留原文件。</p><button>保存</button> <button type="button" onclick="this.closest(\'dialog\').close()">取消</button></form>'
-document.body.append(modal)
-const form=modal.querySelector('form'),fields=form.elements
-function sync(){
-const kind=fields.kind.value
-fields.asset.value=''
-fields.asset.hidden=kind==='diary'
-fields.asset.required=!fields.asset.hidden
-fields.asset.accept=kind==='photos'?'image/*':'video/*'
-}
-fields.kind.onchange=sync
-function add(){
-form.reset()
-fields.kind.value=['#videos','#photos'].includes(location.hash)?location.hash.slice(1):'diary'
-sync()
-modal.showModal()
-}
-let db
-const req=indexedDB.open('hwan-blog',1)
-req.onupgradeneeded=()=>req.result.createObjectStore('posts',{keyPath:'id',autoIncrement:true})
-req.onsuccess=()=>{db=req.result;refresh()}
-req.onerror=()=>alert('浏览器未允许本地存储。')
-function refresh(){
-const all=db.transaction('posts').objectStore('posts').getAll()
-all.onsuccess=()=>{entries=all.result.reverse();render()}
-}
-function change(action,target){
-if(!db)return alert('本地存储尚未就绪')
-const tx=db.transaction('posts','readwrite')
-tx.onabort=()=>alert('保存失败，请检查浏览器存储空间。')
-tx.oncomplete=()=>{
-modal.close()
-if(target&&location.hash&&location.hash!=='#home')location.hash=target
-refresh()
-}
-action(tx.objectStore('posts'))
-}
-form.onsubmit=event=>{
-event.preventDefault()
-const kind=fields.kind.value,file=fields.asset.files[0]
-if(file&&!file.type.startsWith(kind==='photos'?'image/':'video/'))return alert('请选择对应类型的文件')
-change(store=>store.add({kind,file,title:fields.heading.value.trim(),body:fields.body.value,date:new Date().toLocaleDateString('zh-CN')}),kind)
-}
-
-
-
-
-
-
 function uniformPhotos(){
 const photos=[['408311','从首尔艺高毕业啦'],['408312','闪耀的毕业典礼'],['408326','珍贵的毕业回忆'],['20240207n18160','穿校服出席毕业典礼'],['kl-8','黄校服和剪刀手'],['kl-7','车窗边的毕业自拍']]
 return '<div style="margin:16px 0"><b>2024.02.07　校服照相簿</b><div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:16px 10px">'+photos.map(([id,title],i)=>{
