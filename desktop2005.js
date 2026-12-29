@@ -168,7 +168,7 @@ function secret(i){
    lastMeal=lastMeal<0?Math.floor(Math.random()*meals.length):(lastMeal+1+Math.floor(Math.random()*(meals.length-1)))%meals.length
 
    const card=$('#card')
-   card.innerHTML=dish(lastMeal)
+   card.innerHTML=dish(lastMeal)+'<strong>'+meals[lastMeal]+'</strong>'
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.animate([{transform:'scaleX(.05)'},{transform:'scaleX(1)'}],250)
   }
   $('#again').onclick=pick
@@ -205,7 +205,7 @@ function openApp(i){
   ;['小牛贴纸','今天吃什么.exe','绝对不要打开.txt'].forEach((name,k)=>{
    const btn=document.createElement('button')
    btn.className='entry'
-   btn.innerHTML=[icons[3],'<div style="width:62px;height:48px;margin:auto">'+dish(4)+'</div>',icons[2]][k]+name
+   btn.innerHTML=[icons[3],'<div style="font-size:32px;height:48px">🍞</div>',icons[2]][k]+name
    btn.onclick=()=>secret(k)
    content.append(btn)
   })
