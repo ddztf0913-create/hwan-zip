@@ -194,7 +194,7 @@ return `<figure style="margin:0"><a href="${src}" target="_blank" rel="noopener"
 
 
 function birthdayLive(){
-return '<div style="margin:16px 0"><b>2024.02.10　毕业兼生日直播 🥳</b><br><a target="_blank" rel="noopener" href="https://weverse.io/treasure/live/3-150995680">庭焕 · 졸업겸 My birthday🥳 ｜Weverse 回放 ↗</a></div>'
+return '<div style="margin:16px 0"><b>2024.02.10　毕业兼生日直播 🥳</b><br><a target="_blank" rel="noopener" href="https://weverse.io/treasure/live/3-150995680">庭焕 · 졸업겸 My birthday🥳 ｜Weverse 回放 ↗</a><br><a target="_blank" rel="noopener noreferrer" href="https://x.com/TonAoR_VIP/status/2137596007508799583">成员们为庭焕录制的生日祝福视频</a></div>'
 }
 
 
