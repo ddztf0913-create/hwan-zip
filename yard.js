@@ -192,4 +192,114 @@ function refresh(){if(!document.hidden){clock();sync();yard.classList.toggle('co
 refresh()
 setInterval(refresh,30000)
 document.addEventListener('visibilitychange',refresh)
+// Idle landscape. Keep the page and its scroll position underneath.
+function installSaver(){
+ const host=document.createElement('div')
+ document.body.append(host)
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML=`<style>
+ dialog{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:none;overflow:hidden;background:linear-gradient(var(--colors));color:white;cursor:pointer;touch-action:none;user-select:none;font-family:monospace;text-align:center;outline:none}
+ dialog::backdrop{background:#263952}
+ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+ time,small,span{position:absolute;left:0;width:100%;text-shadow:0 2px 4px #15285088}
+ time{top:18%;font:bold clamp(40px,11vmin,110px)/1 monospace;letter-spacing:.08em}
+ small{top:calc(18% + clamp(40px,11vmin,110px) + 10px);letter-spacing:.18em;font-size:clamp(12px,2.7vmin,24px)}
+ span{bottom:max(5%,env(safe-area-inset-bottom));font:14px system-ui}
+ div{position:absolute;bottom:18%;width:clamp(76px,23vmin,230px);left:50%;transform:translateX(-50%)}
+ svg{display:block;width:100%;height:auto}
+ div>svg{animation:bob .65s steps(3) infinite alternate}
+ i{position:absolute;width:48%;right:116%;bottom:0;animation:bob .38s steps(3) infinite alternate}
+ b{position:absolute;bottom:97%;left:-18%;width:19%;animation:love 3s steps(8) infinite}
+ @keyframes bob{to{translate:0 -5px}}
+ @keyframes love{0%,100%{opacity:0}40%,75%{opacity:1}100%{transform:translateY(-80%)}}
+ @media(prefers-reduced-motion:reduce){div>svg,i,b{animation:none}}
+ </style><dialog aria-label="小牛屏保，轻触返回"><canvas></canvas><time></time><small>SEOUL · HWAN.zip</small><div>${animal.outerHTML}<i>${candy}</i><b>${heart}</b></div><span>轻触屏幕，回到小站</span></dialog>`
+ const get=s=>root.querySelector(s),screen=get('dialog'),canvas=get('canvas'),walk=get('div')
+ const still=matchMedia('(prefers-reduced-motion: reduce)')
+ let timer,ticker,phase,trip
+ function paint(){
+  const w=canvas.width=Math.max(1,Math.round(screen.clientWidth/3)),h=canvas.height=Math.max(1,Math.round(screen.clientHeight/3))
+  const g=canvas.getContext('2d')
+  const rect=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),a,b)}
+  const dark=phase==='night'||phase==='sunset'
+  const [sky,far,near]={
+   night:['#101c48,#304781 45%,#826ea0 72%','#393968','#202d55'],
+   sunset:['#394e91,#c48fc5 34%,#ffc493 64%','#786da1','#424e78'],
+   dawn:['#738aca,#ffc7c3 46%,#ffecb3 70%','#9297b6','#526e87'],
+   day:['#528ee0,#acddff 48%,#e6faff 72%','#70bb9b','#40826a']
+  }[phase]
+  screen.style.setProperty('--colors',sky)
+  let seed=218
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+  if(dark)for(let j=0;j<w*h/470;j++){
+   const x=rand()*w,y=rand()*h*.62
+   rect(x,y,1,1,'#ffffffbd')
+   if(j%11===0){rect(x-1,y,3,1,'white');rect(x,y-1,1,3,'white')}
+  }
+  else for(const x of [.02,.42,.82]){
+   const y=h*(.39+.16*rand())
+   rect(x*w,y,30,3,'#ffffffaa');rect(x*w+4,y-4,19,4,'#ffffffaa');rect(x*w+9,y-6,9,2,'#ffffffaa')
+  }
+  const r=Math.max(5,Math.round(Math.min(w,h)*.068))
+  for(let k=-r;k<=r;k++){
+   const half=Math.round(Math.sqrt(r*r-k*k))
+   rect(.13*w-half,.14*h+k,2*half,1,dark?'#fff4bd':'#ffec92')
+  }
+  for(let x=0;x<w;x++){
+   rect(x,h*(.65+.045*Math.sin(12*x/w)+.018*Math.cos(19*x/w)),1,h,far)
+   rect(x,h*(.746+.036*Math.cos(11*x/w)),1,h,near)
+  }
+  for(let j=0;j<w*h/195;j++){
+   const x=rand()*w,y=h*(.82+rand()*.17)
+   if(y>h*.9&&Math.abs(x-w/2)<38)continue
+   rect(x,y,1,2,'#74ac9a')
+   rect(x-1,y,3,1,['#fff3a2','#ffacc4','#b8ddff'][j%3])
+  }
+ }
+ function update(){
+  const d=korean(),h=d.getUTCHours()
+  get('time').textContent=d.toISOString().slice(11,16)
+  const next=h<5||h>=20?'night':h<8?'dawn':h<17?'day':'sunset'
+  if(phase!==next){phase=next;paint()}
+ }
+ function startWalk(){
+  trip?.cancel()
+  if(still.matches)return
+  trip=walk.animate([{left:'-13%'},{left:'calc(112% + 20vmin)'}],{duration:32000,iterations:Infinity,iterationStart:.46})
+  let lap=0
+
+  const check=()=>{
+   const n=trip.effect.getComputedTiming().currentIteration
+   if(n!==lap){get('i').hidden=Math.random()>.45;lap=n}
+  }
+  return check
+ }
+ function reset(){clearTimeout(timer);if(!document.hidden&&!screen.open)timer=setTimeout(show,120000)}
+ function show(preview=false){
+  if(document.hidden||screen.open)return
+  if(document.fullscreenElement||document.querySelector('dialog[open],:focus:is(input,textarea,[contenteditable]),iframe:focus')||
+   [...document.querySelectorAll('video,audio')].some(m=>!m.paused&&!m.ended)||
+   [...document.querySelectorAll('iframe')].some(f=>f.offsetWidth&&f.offsetHeight&&/player|embed/.test(f.src))){reset();return}
+  screen.showModal()
+  phase=null;update()
+  get('i').hidden=!preview&&Math.random()>.55
+  const check=startWalk()
+  ticker=setInterval(()=>{update();check?.()},1000)
+ }
+ function exit(){
+  if(screen.open){screen.close();trip?.cancel();clearInterval(ticker)}
+  reset()
+ }
+ screen.onclick=exit
+ window.addEventListener("pageshow",reset)
+ screen.oncancel=e=>{e.preventDefault();exit()}
+ document.addEventListener('keydown',e=>{if(screen.open){e.preventDefault();e.stopImmediatePropagation()}exit()},true)
+ for(const event of ['pointermove','wheel'])document.addEventListener(event,e=>{if(event==='wheel'||e.pointerType==='mouse'&&(e.movementX||e.movementY))exit()},{passive:true})
+ for(const event of ['pointerdown','scroll','input','touchstart'])document.addEventListener(event,reset,{passive:true,capture:true})
+ document.addEventListener('visibilitychange',exit)
+ window.addEventListener('resize',()=>{if(screen.open)paint()})
+ reset()
+ if(new URLSearchParams(location.search).get('saver')==='preview')show(true)
+}
+installSaver()
 })()
