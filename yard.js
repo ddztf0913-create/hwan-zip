@@ -87,10 +87,71 @@ function birthdayParty(date){
   }
  }
 }
+const routine=[[6,'起床洗漱','🪥'],[8,'吃早餐','🍞'],[10,'伸懒腰','🌱'],[12,'吃午饭','🍱'],[14,'草地散步','🌼'],[18,'吃晚饭','🍲'],[20,'看电视','📺'],[22,'盖好被子睡觉','Z z']]
+$('.pasture').insertAdjacentHTML('beforeend','<span id="prop"></span>')
+$('#petLine').insertAdjacentHTML('beforebegin','<details id="routine"><summary></summary>'+routine.map(([h,n])=>'<div>'+String(h).padStart(2,'0')+':00　'+n+'</div>').join('')+'</details>')
+sky.insertAdjacentHTML('afterend','<div id="forecast"><span></span><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a></div>')
+sky.insertAdjacentHTML('afterbegin','<span id="drops" aria-hidden="true"></span>')
+document.head.insertAdjacentHTML('beforeend',`<style>
+#forecast{display:flex;justify-content:space-between;align-items:center;padding:5px 3%;font:13px/1.6 monospace;background:#eaf5ff;color:#234774;flex-wrap:wrap}
+#forecast a{font-size:11px;color:inherit}
+[data-light=night] #forecast{background:#243855;color:#e9f6ff}
+#routine{margin:7px 0;font-size:14px}
+#routine summary{cursor:pointer;font-weight:bold;padding:5px 0}
+#routine div{padding:5px;border-bottom:1px dashed #97b6d6}
+#routine .now{background:#305c92;color:white}
+#prop{position:absolute;bottom:19px;left:calc(50% + 40px);font:bold 22px monospace;color:white;pointer-events:none}
+#yard[data-act] #prop{display:none}
+#drops{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#drops b{position:absolute;top:-8px;width:2px;height:7px;background:#fff9;animation:seoulDrop 1.4s linear infinite}
+[data-weather=snow] #drops b{width:5px;height:5px;background:white;animation-duration:5s}
+@keyframes seoulDrop{to{transform:translate(-14px,170px)}}
+header[data-weather] .sunMoon{opacity:.25}
+header[data-weather=rain] .speech{translate:0 -22px}header[data-weather] .calf{overflow:visible!important}header[data-weather] .calf:before{animation:none!important;opacity:1;bottom:auto}header[data-weather=rain] .calf:before{content:"";position:absolute;width:60px;height:28px;left:0;top:-38px!important;left:50%!important;transform:translateX(-50%)!important;background:linear-gradient(90deg,#ff7395 30%,#fff1ee 30% 70%,#ff7395 70%);clip-path:polygon(0 85%,0 48%,12% 48%,12% 28%,30% 28%,30% 10%,70% 10%,70% 28%,88% 28%,88% 48%,100% 48%,100% 85%,52% 85%,52% 100%,48% 100%,48% 85%)}
+header[data-weather=snow] .calf:before{content:"";position:absolute;left:50%;top:55%;width:15px;height:5px;background:#ff526d;z-index:2}
+@media(prefers-reduced-motion:reduce){#drops b{animation:none;top:var(--y)}}
+</style>`)
+let weatherText='',nextFetch=0,loading=false
+function showWeather(){
+ $('#forecast span').textContent='首尔 '+korean().toISOString().slice(11,16)+'　'+weatherText
+}
+async function forecast(){
+ showWeather()
+ if(loading||Date.now()<nextFetch)return
+ loading=true
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000)
+ try{
+  const response=await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m,weather_code&timezone=Asia%2FSeoul',{signal:controller.signal,referrerPolicy:'no-referrer'})
+  const {temperature_2m:t,weather_code:c}= (await response.json()).current
+  if(!Number.isFinite(t)||!Number.isFinite(c))throw Error()
+  const snow=[71,73,75,77,85,86].includes(c)
+  const type=snow?'snow':c>=51?'rain':c>=3?'cloud':''
+  const name=c>=95?'雷雨':snow?'下雪':c>=80?'阵雨':c>=51?'下雨':c>=45?'有雾':c===3?'阴天':c>0?'多云':'晴天'
+  weatherText=name+' '+Math.round(t)+'°C'+(type==='rain'?' · 记得带伞~':snow?' · 注意保暖~':'')
+  if(type)sky.dataset.weather=type
+  else delete sky.dataset.weather
+  $('#drops').innerHTML=['rain','snow'].includes(type)?Array.from({length:54},()=>'<b style="left:'+Math.random()*100+'%;--y:'+Math.random()*100+'%;animation-delay:-'+Math.random()*5+'s"></b>').join(''):''
+  nextFetch=Date.now()+900000
+ }catch{
+  delete sky.dataset.weather
+  $('#drops').replaceChildren()
+  weatherText='天气暂不可用'
+  nextFetch=Date.now()+120000
+ }finally{clearTimeout(timeout);loading=false;showWeather()}
+}
+function updateRoutine(hour){
+ const i=hour<6?7:routine.filter(([h])=>hour>=h).length-1
+ const nap=i!==7&&pet?.sleeping
+ $('#routine summary').textContent='小牛的一天 · '+(nap?'小睡中':routine[i][1])
+ $('#prop').textContent=nap?'💤':routine[i][2]
+ $('#routine').querySelectorAll('div').forEach((el,k)=>el.classList.toggle('now',k===i))
+ if(!pet)yard.classList.toggle('dozing',i===7)
+}
 function clock(){
  const date=korean(),hour=date.getUTCHours()
  birthdayParty(date)
  document.body.dataset.light=hour<5||hour>=19?'night':hour<8?'dawn':hour<17?'day':'sunset'
+ updateRoutine(hour);forecast()
  $('#kst').textContent='KST '+date.toISOString().slice(11,16)
 }
 function token(day){
