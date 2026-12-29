@@ -89,19 +89,22 @@ function birthdayParty(date){
 }
 const routine=[[6,'起床洗漱','🪥'],[8,'吃早餐','🍞'],[10,'伸懒腰','🌱'],[12,'吃午饭','🍱'],[14,'草地散步','🌼'],[18,'吃晚饭','🍲'],[20,'看电视','📺'],[22,'盖好被子睡觉','Z z']]
 $('.pasture').insertAdjacentHTML('beforeend','<span id="prop"></span>')
-$('#petLine').insertAdjacentHTML('beforebegin','<details id="routine"><summary></summary>'+routine.map(([h,n])=>'<div>'+String(h).padStart(2,'0')+':00　'+n+'</div>').join('')+'</details>')
-sky.insertAdjacentHTML('afterend','<div id="forecast"><span></span><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a></div>')
 sky.insertAdjacentHTML('afterbegin','<span id="drops" aria-hidden="true"></span>')
 document.head.insertAdjacentHTML('beforeend',`<style>
-#forecast{display:flex;justify-content:space-between;align-items:center;padding:5px 3%;font:13px/1.6 monospace;background:#eaf5ff;color:#234774;flex-wrap:wrap}
-#forecast a{font-size:11px;color:inherit}
-[data-light=night] #forecast{background:#243855;color:#e9f6ff}
-#routine{margin:7px 0;font-size:14px}
-#routine summary{cursor:pointer;font-weight:bold;padding:5px 0}
-#routine div{padding:5px;border-bottom:1px dashed #97b6d6}
-#routine .now{background:#305c92;color:white}
 #prop{position:absolute;bottom:19px;left:calc(50% + 40px);font:bold 22px monospace;color:white;pointer-events:none}
 #yard[data-act] #prop{display:none}
+@media(prefers-reduced-motion:no-preference){
+#yard:not([data-act]):is([data-phase="1"],[data-phase="3"],[data-phase="5"]) #pat svg{animation:munch 2s infinite;transform-origin:center bottom}
+#yard[data-phase="2"]:not([data-act]) #pat svg{animation:stretchCalf 4s infinite}
+#yard[data-phase="4"]:not([data-act]) #pat{animation:walkCalf 6s ease-in-out infinite}
+#yard[data-phase="0"] #prop{animation:brush .6s infinite alternate}
+#yard[data-phase="6"] #prop{animation:glowTV 2s infinite alternate}
+@keyframes munch{30%,65%{rotate:10deg}45%,80%{rotate:0deg}}
+@keyframes stretchCalf{50%{scale:1.12 .87}}
+@keyframes walkCalf{0%,100%{left:42%}50%{left:53%}}
+@keyframes brush{to{translate:-9px -5px}}
+@keyframes glowTV{to{filter:drop-shadow(0 0 6px #85e9ff)}}
+}
 #drops{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 #drops b{position:absolute;top:-8px;width:2px;height:7px;background:#fff9;animation:seoulDrop 1.4s linear infinite}
 [data-weather=snow] #drops b{width:5px;height:5px;background:white;animation-duration:5s}
@@ -111,47 +114,35 @@ header[data-weather=rain] .speech{translate:0 -22px}header[data-weather] .calf{o
 header[data-weather=snow] .calf:before{content:"";position:absolute;left:50%;top:55%;width:15px;height:5px;background:#ff526d;z-index:2}
 @media(prefers-reduced-motion:reduce){#drops b{animation:none;top:var(--y)}}
 </style>`)
-let weatherText='',nextFetch=0,loading=false
-function showWeather(){
- $('#forecast span').textContent='首尔 '+korean().toISOString().slice(11,16)+'　'+weatherText
-}
-async function forecast(){
- showWeather()
- if(loading||Date.now()<nextFetch)return
- loading=true
- const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000)
- try{
-  const response=await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m,weather_code&timezone=Asia%2FSeoul',{signal:controller.signal,referrerPolicy:'no-referrer'})
-  const {temperature_2m:t,weather_code:c}= (await response.json()).current
-  if(!Number.isFinite(t)||!Number.isFinite(c))throw Error()
-  const snow=[71,73,75,77,85,86].includes(c)
-  const type=snow?'snow':c>=51?'rain':c>=3?'cloud':''
-  const name=c>=95?'雷雨':snow?'下雪':c>=80?'阵雨':c>=51?'下雨':c>=45?'有雾':c===3?'阴天':c>0?'多云':'晴天'
-  weatherText=name+' '+Math.round(t)+'°C'+(type==='rain'?' · 记得带伞~':snow?' · 注意保暖~':'')
-  if(type)sky.dataset.weather=type
-  else delete sky.dataset.weather
+let lastDay
+function dailySky(date){
+ const day=Math.floor(date.getTime()/86400000)
+ if(lastDay===day)return
+ lastDay=day
+ // One shared sequence of events, spaced 3–6 days apart.
+ let event=19723,seed=218
+ while(event<day){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0
+  event+=3+(seed>>>30)
+ }
+ const winter=[11,0,1].includes(date.getUTCMonth())
+ const type=event!==day?'':winter&&(seed&1024)?'snow':'rain'
+ if(type)sky.dataset.weather=type
+ else delete sky.dataset.weather
   $('#drops').innerHTML=['rain','snow'].includes(type)?Array.from({length:54},()=>'<b style="left:'+Math.random()*100+'%;--y:'+Math.random()*100+'%;animation-delay:-'+Math.random()*5+'s"></b>').join(''):''
-  nextFetch=Date.now()+900000
- }catch{
-  delete sky.dataset.weather
-  $('#drops').replaceChildren()
-  weatherText='天气暂不可用'
-  nextFetch=Date.now()+120000
- }finally{clearTimeout(timeout);loading=false;showWeather()}
 }
 function updateRoutine(hour){
  const i=hour<6?7:routine.filter(([h])=>hour>=h).length-1
  const nap=i!==7&&pet?.sleeping
- $('#routine summary').textContent='小牛的一天 · '+(nap?'小睡中':routine[i][1])
+ yard.dataset.phase=nap?7:i
  $('#prop').textContent=nap?'💤':routine[i][2]
- $('#routine').querySelectorAll('div').forEach((el,k)=>el.classList.toggle('now',k===i))
  if(!pet)yard.classList.toggle('dozing',i===7)
 }
 function clock(){
  const date=korean(),hour=date.getUTCHours()
  birthdayParty(date)
  document.body.dataset.light=hour<5||hour>=19?'night':hour<8?'dawn':hour<17?'day':'sunset'
- updateRoutine(hour);forecast()
+ updateRoutine(hour);dailySky(date)
  $('#kst').textContent='KST '+date.toISOString().slice(11,16)
 }
 function token(day){

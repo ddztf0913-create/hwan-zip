@@ -57,7 +57,13 @@ article,article.paint{top:95px;left:3%;width:94%;transform:none;max-height:calc(
 #pet svg{width:60px;height:54px}
 }
 @media(max-height:490px){article,article.paint{top:2%;left:2%;width:96%;max-height:96%;transform:none}nav{flex-direction:row;width:100%;height:auto}}
-.entry{font-size:13px;padding:8px 0;overflow-wrap:anywhere;border:1px dashed #91b7e1;background:white;box-shadow:none}.entry svg{margin-bottom:6px}#card{margin:8px auto;background:#fff6df;border:2px dashed #e8b976;padding:9px;font-size:14px;line-height:1.6}#card strong{font-size:18px}#back{font-size:13px}#box.sheet{padding:0}section:has(#back){padding:5px}</style>
+.entry{font-size:13px;padding:8px 0;overflow-wrap:anywhere;border:1px dashed #91b7e1;background:white;box-shadow:none}.entry svg{margin-bottom:6px}#card{margin:8px auto;background:#fff6df;border:2px dashed #e8b976;padding:9px;font-size:14px;line-height:1.6}#card strong{font-size:18px}#back{font-size:13px}#box.sheet{padding:0}section:has(#back){padding:5px}#love{position:relative;padding-top:64px}
+#love b{position:absolute;bottom:46px;left:50%;color:#ff5183;font:52px/1 sans-serif;--dx:0px;transform:translateX(calc(-50% + var(--dx)))}
+#love b:first-child,#love b:last-of-type{font-size:25px;--dx:-40px;bottom:52px;color:#ff98aa}
+#love b:last-of-type{--dx:40px}
+@media(prefers-reduced-motion:no-preference){#love b{animation:popHeart .85s ease-out both}#love b:first-child,#love b:last-of-type{animation-delay:.16s}}
+@keyframes popHeart{0%{opacity:0;transform:translate(-50%,45px) scale(.1)}50%{opacity:1;transform:translate(calc(-50% + var(--dx)),-12px) scale(1.18)}75%{transform:translate(calc(-50% + var(--dx)),4px) scale(.92)}}
+</style>
 <dialog aria-label="2005 年的秘密桌面">
 <header><span>▣ HWAN.zip　/　2005</span><button id="exit" aria-label="退出桌面">×</button></header>
 <main><canvas id="sky" width="174" height="110"></canvas><div id="pet" aria-hidden="true">${cow.outerHTML}</div>
@@ -120,7 +126,30 @@ const stickers=[
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)
  return {name,svg,img}
 })
-const meals=[['🥭','芒果冰沙','来一杯冰冰凉凉的芒果冰沙~'],['🍜','麻辣烫','挑几样喜欢的菜，加一份宽粉吧~'],['🌶️','麻辣香锅','今天想吃什么辣度？'],['🧀','庭焕套餐','拉面、炒年糕，再加一片芝士！'],['🥔','薯片拉面','拉面上放一把薯片，趁脆吃~'],['🥘','部队锅','叫上朋友，一起围着锅吃吧~'],['🍓','草莓拿铁','今天的饮料就选它啦~']]
+const meals=['芒果冰沙','麻辣烫','麻辣香锅','庭焕套餐','薯片拉面','部队锅','草莓拿铁']
+function dish(i){
+ const berry=i===6,drink=i===0||berry
+ const path=(d,c='none')=>'<path d="'+d+'" fill="'+c+'"/>'
+ const oval=(x,y,w,h,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'"/>'
+ const tile=(x,y,c,r)=>'<g transform="translate('+x+' '+y+') rotate('+r+')">'+path('M-10-7Q-10-10-6-10H9Q12-9 11-5L10 6Q9 10 5 9H-9Z',c)+path('M-6-5h6')+'</g>'
+ const cream='#fff9df',gold='#ffc542',red='#ff705d'
+ const face=oval(88,104,2,3,'#523b40')+oval(112,104,2,3,'#523b40')+path('M96 107q4 6 8 0')+'<g stroke="none">'+oval(80,109,5,3,'#ff9b98')+oval(120,109,5,3,'#ff9b98')+'</g>'
+ let art
+ if(drink){
+ const fruit=berry?path('M81 44Q67 25 88 25Q110 24 94 45Q88 55 81 44Z',red)+path('M86 29l-10-8 10 1 3-7 3 7 9-1-9 9','#76bd79')+path('M82 34v1m7 4v1m4-8v1'):tile(87,34,gold,-20)+tile(109,36,gold,22)
+ art=path('M65 54L75 130Q100 140 125 130L135 54Z',berry?'#ffadc0':'#ffd555')+path('M65 55Q100 42 135 55L131 79Q120 90 111 79T91 79T69 80Z',cream)+path('M110 52L128 10L136 14L118 54Z','#80d6c2')+path('M64 57Q56 44 73 43Q74 31 91 37Q102 25 114 41Q138 37 136 56Q106 67 64 57Z','white')+fruit+path('M76 86l1 9')
+ }else{
+ const pot=i===2||i===5
+ const noodles=path('M51 62q6-16 14-4t14-3t14-2t14-2t14 0t16 3M61 68q6-12 15-4t16-2t17 0t16-1t15 3')
+ const veg=path('M52 70Q26 48 46 45Q40 25 61 38Q78 29 71 61Z','#85cb75')+path('M51 45l11 20')
+ const egg=oval(130,56,20,16,cream)+oval(132,55,9,8,gold)
+ const chili=path('M64 42q16 13 43-6Q103 63 64 42Z',red)+path('M106 37l8-8')
+ const chips=[65,87,106].map((x,k)=>'<g transform="translate('+x+' '+(k%2?30:40)+')">'+path('M-12 12Q-22-11 0-12Q19-14 12 15Q0 24-12 12Z',gold)+path('M-6-4q-4 6 1 12M2-5q-3 6 2 13')+'</g>').join('')
+ const toppings=['',veg+tile(84,53,cream,22)+egg+oval(103,66,9,8,'#ffa16e'),veg+tile(127,48,'#ffaf77',13)+chili+chili.replace('<path','<path transform="translate(13 20)"'),noodles+path('M49 51l43-19 40 18-38 21Z',gold)+tile(133,57,red,30)+tile(110,65,red,-25),chips+noodles+egg,veg+tile(81,47,'#ff9b91',22)+tile(104,46,'#ff9b91',22)+tile(135,49,cream,-14)+oval(98,65,18,9,red)][i]
+ art=(pot?path('M29 87Q0 65 30 67M171 87Q200 65 170 67'):'')+oval(100,68,73,23,i===4?'#ffdc85':'#ed7450')+toppings+path(pot?'M27 69Q100 99 173 69L165 118Q100 145 35 118Z':'M27 69Q100 100 173 69Q158 135 100 132Q42 133 27 69Z',['',cream,'#eca77a','#ffb6b0','#abdafa','#b3dad5'][i])+path('M35 78Q100 105 165 78')+path('M75 26q-6-5 0-13M100 22q-5-6 1-13M125 27q-6-6 0-12')
+ }
+ return '<svg role="img" aria-label="'+meals[i]+'" viewBox="0 0 200 150" style="width:100%;height:auto;max-height:155px" stroke="#543942" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="100" cy="133" rx="65" ry="8" fill="#efcfaa" stroke="none"/>'+art+face+path('M28 22v14M21 29h14M170 25v12M164 31h12')+'</svg>'
+}
 let lastMeal=-1
 function secret(i){
  content.classList.remove('sheet')
@@ -137,16 +166,16 @@ function secret(i){
   box.innerHTML='<div id="card"></div><button id="again">再抽一张</button>'
   function pick(){
    lastMeal=lastMeal<0?Math.floor(Math.random()*meals.length):(lastMeal+1+Math.floor(Math.random()*(meals.length-1)))%meals.length
-   const [icon,title,note]=meals[lastMeal]
+
    const card=$('#card')
-   card.innerHTML='<div style="font-size:34px">'+icon+'</div><strong>'+title+'</strong><div>'+note+'</div>'
+   card.innerHTML=dish(lastMeal)
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.animate([{transform:'scaleX(.05)'},{transform:'scaleX(1)'}],250)
   }
   $('#again').onclick=pick
   pick()
  }else{
   $('small').textContent='绝对不要打开.txt'
-  box.innerHTML='<p>说好了不要打开的……</p>'+cow.outerHTML+'<p>既然来了，就送你一颗心吧！<span style="color:#e53e74"> ♥</span></p>'
+  box.innerHTML='<p>说好了不要打开的……</p><div id="love"><b>♥</b><b>♥</b><b>♥</b>'+cow.outerHTML+'</div><p>既然来了，就送你一颗心吧！</p>'
  }
 }
 function fillStickers(content){
@@ -176,7 +205,7 @@ function openApp(i){
   ;['小牛贴纸','今天吃什么.exe','绝对不要打开.txt'].forEach((name,k)=>{
    const btn=document.createElement('button')
    btn.className='entry'
-   btn.innerHTML=[icons[3],'<div style="font-size:32px;height:48px">🍞</div>',icons[2]][k]+name
+   btn.innerHTML=[icons[3],'<div style="width:62px;height:48px;margin:auto">'+dish(4)+'</div>',icons[2]][k]+name
    btn.onclick=()=>secret(k)
    content.append(btn)
   })
